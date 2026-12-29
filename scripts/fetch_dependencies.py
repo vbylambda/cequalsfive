@@ -4,6 +4,7 @@ usage: python scripts/fetch_dependencies.py [linux|windows]     (default: this m
 
 On Windows the DLLs are also copied to out/, beside render.exe. Nothing is installed system-wide.
 """
+
 import hashlib, os, shutil, sys, tarfile, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -12,12 +13,28 @@ EMBREE = 'https://github.com/RenderKit/embree/releases/download/v4.4.0/'
 OIDN = 'https://github.com/RenderKit/oidn/releases/download/v2.3.3/'
 FILES = {
     'linux': [
-        ('embree', EMBREE + 'embree-4.4.0.x86_64.linux.tar.gz', 'cb3d4402537fc9165c76c3316b8953dcfea523cd1eaf588e2de7639864ee3c57'),
-        ('oidn', OIDN + 'oidn-2.3.3.x86_64.linux.tar.gz', '3c385230d9e6f63527ba72f2229594dbac5051674219d72e0044b5d0b841796f'),
+        (
+            'embree',
+            EMBREE + 'embree-4.4.0.x86_64.linux.tar.gz',
+            'cb3d4402537fc9165c76c3316b8953dcfea523cd1eaf588e2de7639864ee3c57',
+        ),
+        (
+            'oidn',
+            OIDN + 'oidn-2.3.3.x86_64.linux.tar.gz',
+            '3c385230d9e6f63527ba72f2229594dbac5051674219d72e0044b5d0b841796f',
+        ),
     ],
     'windows': [
-        ('embree', EMBREE + 'embree-4.4.0.x64.windows.zip', 'd951e5e6bd295c54cdd66be9cdb44a4e8c42fb38a99f94f79305e48765fc3454'),
-        ('oidn', OIDN + 'oidn-2.3.3.x64.windows.zip', '30e41f6fe648536ef5657b45bccd2b27c6caed6461c832bde4949b0f965be0e0'),
+        (
+            'embree',
+            EMBREE + 'embree-4.4.0.x64.windows.zip',
+            'd951e5e6bd295c54cdd66be9cdb44a4e8c42fb38a99f94f79305e48765fc3454',
+        ),
+        (
+            'oidn',
+            OIDN + 'oidn-2.3.3.x64.windows.zip',
+            '30e41f6fe648536ef5657b45bccd2b27c6caed6461c832bde4949b0f965be0e0',
+        ),
     ],
 }
 
@@ -61,7 +78,9 @@ def main():
         tmp = target + '_unpacking'
         shutil.rmtree(tmp, ignore_errors=True)
         unpack(archive, tmp)
-        inner = os.path.join(tmp, 'oidn-2.3.3.x86_64.linux')  # build.sh expects ext/oidn/include; build.bat keeps the versioned folder
+        inner = os.path.join(
+            tmp, 'oidn-2.3.3.x86_64.linux'
+        )  # build.sh expects ext/oidn/include; build.bat keeps the versioned folder
         if os.path.isdir(inner):
             os.replace(inner, target)
             os.rmdir(tmp)
@@ -75,7 +94,13 @@ def main():
             folder = os.path.join(EXT, *folder.split('/'))
             for f in os.listdir(folder):
                 # the CPU denoiser only: the renderer never asks for the CUDA, HIP and SYCL devices
-                if f in ('embree4.dll', 'tbb12.dll', 'OpenImageDenoise.dll', 'OpenImageDenoise_core.dll', 'OpenImageDenoise_device_cpu.dll'):
+                if f in (
+                    'embree4.dll',
+                    'tbb12.dll',
+                    'OpenImageDenoise.dll',
+                    'OpenImageDenoise_core.dll',
+                    'OpenImageDenoise_device_cpu.dll',
+                ):
                     shutil.copy2(os.path.join(folder, f), out)
         print('DLLs copied to', out)
 
