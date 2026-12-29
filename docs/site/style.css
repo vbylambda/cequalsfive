@@ -50,6 +50,7 @@ ol{margin:0;padding-left:1.4em;max-width:80ch}li a{overflow-wrap:anywhere}li+li{
 h2+.three{margin-top:24px}
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:24px}
 
+.wide{margin-top:44px}.wide img{width:100%;height:auto}
 .tablewrap{margin-top:40px}
 table{width:100%;table-layout:fixed;border-collapse:collapse;font:17px/1.4 var(--sans);font-variant-numeric:tabular-nums;border-bottom:2px solid var(--ink)}
 caption{text-align:left;padding-bottom:10px}

@@ -117,15 +117,26 @@
   <h2>5. Gravity</h2>
   <div class="two">
     <div>
-      <p>The pictures above leave gravity out. That is a choice made so the street can be seen, not because the effect is small. In a uniform field, a horizon lies</p>
+      <p>The pictures so far leave gravity out. That is a choice made so the street can be seen, not because the effect is small. In a uniform field, a horizon lies</p>
       <math display="block"><mfrac><msup><mi>c</mi><mn>2</mn></msup><mi>g</mi></mfrac><mo>=</mo><mfrac><msup><mn>5</mn><mn>2</mn></msup><mn>9.81</mn></mfrac><mo>≈</mo><mn>2.5</mn><mspace width="0.2em"/><mtext>m</mtext></math>
       <p>below the viewer’s eyes, and no light from beneath it can reach them.</p>
       <p><b>A level view shows only paving.</b> A level line of sight curves into the ground 2.4 m ahead. Seeing a shopfront means looking steeply upwards, so the street appears overhead.</p>
       <p><b>The street runs slow.</b> Time passes more slowly lower down. Seen from eye height, 1.6 m up, clocks on the ground run at 37% of normal speed.</p>
-      <p>The gravity still and clip are being finished and will be added here.</p>
     </div>
     <figure><svg id="bend" role="img" aria-label="Two lines of sight curved by gravity. The level one falls to the paving after 2.4 metres. One aimed 69 degrees upwards arcs over to a shopfront 12 metres away."></svg>
     <figcaption class="cap"><b>Figure 6.</b> Two lines of sight with <math><mi>c</mi><mo>=</mo><mn>5</mn><mspace width="0.2em"/><mtext>m/s</mtext></math> and normal gravity, to scale. Each is an exact arc of a circle centred on the horizon.</figcaption></figure>
+  </div>
+  <figure class="wide"><img src="site/gravity-2000.webp" srcset="site/gravity-1000.webp 1000w, site/gravity-2000.webp 2000w" sizes="(max-width:1260px) 90vw, 1160px" width="2000" height="1125" loading="lazy" alt="The street seen looking up, with gravity. The pavement and road curve up and around, buildings bend into rings, and the sky is a small bright disc near the top.">
+  <figcaption class="cap"><b>Figure 7.</b> The same place, instant and compass direction as Figure 1, now with gravity. The view is tilted up by 58° through a wider lens (112°, against 75°) and has its own exposure, so its brightness can’t be compared with the other pictures. <a href="media/still_c5_gravity.jpg">Open at full size</a>.</figcaption></figure>
+  <div class="two wide">
+    <div>
+      <h3>What to look for</h3>
+      <p><b>The street wraps around the view.</b> Paving and road curve up from below, the buildings bend into rings, and the whole sky shrinks to a small bright disc.</p>
+      <p><b>The upper storeys change colour.</b> Light gains energy as it falls towards the viewer, so infrared from high up shifts into view.</p>
+      <p><b>People move slowly.</b> They walk and cycle at their usual speeds by street-level clocks, but those clocks run slow as seen from eye height.</p>
+    </div>
+    <figure><video controls muted loop playsinline preload="metadata" poster="site/gravity-poster.webp" width="1920" height="1080" src="media/street_c5_15s_gravity.mp4"></video>
+    <figcaption class="cap"><b>Figure 8.</b> Fifteen seconds with gravity, by the viewer’s clock. It starts 21.5&nbsp;seconds into the scene, later than the main clip, so that two walkers pass by. <a href="media/street_c5_15s_gravity.mp4">Download the clip</a> (6&nbsp;MB).</figcaption></figure>
   </div>
 </section>
 
@@ -135,7 +146,7 @@
     <div>
       <p>The pictures come from a purpose-built spectral path tracer. Each light ray is followed backwards from the eye, carrying a position, a time and a set of wavelengths. Because materials can be shifted so far, surfaces, sunlight and heat are modelled from 0.05 to 30&nbsp;µm, not over visible light alone.</p>
       <p>The street, vehicles and people are ordinary 3D models with their everyday shapes and materials. The contraction, colours, brightness and delays are not added separately. They follow from the steps listed here.</p>
-      <p>The clip has 360 frames. Each took about 13&nbsp;seconds on a laptop’s integrated graphics chip.</p>
+      <p>The main clip has 360 frames. Each took about 13&nbsp;seconds on a laptop’s integrated graphics chip.</p>
     </div>
     <ol class="steps">
       <li>After travelling a distance <math><mi>d</mi></math>, the ray is <math><mi>d</mi><mo>/</mo><mi>c</mi></math> further in the past. Moving objects are placed where they were at that time.</li>
@@ -159,11 +170,11 @@
 <section class="band" id="limits">
   <h2>8. Validation and limits</h2>
   <div class="three">
-    <div><h3>Checked</h3><p>The renderer is compared with answers worked out separately, in 18 comparisons. They cover light delay, contraction, colour shift, moving limbs, shadows, brightness and light bent by gravity.</p></div>
+    <div><h3>Checked</h3><p>The renderer is compared with answers worked out separately, in 22 comparisons. They cover light delay, contraction, colour shift, moving limbs, shadows, brightness and light bent by gravity.</p></div>
     <div><h3>Estimated</h3><p>The kind of colour shift is well founded, but exact hues are not certain. How brick, paint, cloth and rubber reflect ultraviolet and infrared is partly estimated [3].</p></div>
     <div><h3>Left out</h3><p>Changes to matter or to the human eye, sound, and the Earth’s rotation and curvature. Light is assumed to keep its everyday wavelengths, so objects at rest keep their usual colours.</p></div>
   </div>
-  <p>One known flaw: in a few frames of the clip, the light that fast cars throw on the road ahead of them is blotchy. The light is real, but its uneven shape is noise.</p>
+  <p>Two known flaws remain. In a few frames of the main clip, the light that fast cars throw on the road ahead of them is blotchy. The light is real, but its uneven shape is noise. Near the end of the gravity clip, a few thin dark slits show in one walker’s hair.</p>
 </section>
 
 <section class="band" id="references">
