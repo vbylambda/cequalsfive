@@ -72,5 +72,6 @@ Material and sunlight spectra mix tabulated measurements, published models and e
 | Sunlit moving surface | An independent spectral integral |
 | Rays in gravity | The light cone in free-fall coordinates |
 | Car-sized box at 0.9c in gravity | Light paths followed in 3000 short steps |
+| Limb swinging at up to 0.88c in gravity | The same |
 
 The checks don't cover the animated people or the timed traffic lights. `test/furnace.cpp` is a separate energy-conservation test of the surface models.

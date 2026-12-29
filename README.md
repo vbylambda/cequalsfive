@@ -22,6 +22,18 @@ Nothing is painted on. Every effect comes from tracing light through space and t
 - **Misplaced cars and people:** you see each one where it was when the light left it, so the two pictures above differ even though they show the same instant.
 - **Odd shapes and shadows:** bodies are contracted by $`1/\gamma`$ and look rotated, and shadows trail behind their owners.
 
+## With gravity
+
+The pictures above leave gravity out so that the street can be seen. With ordinary gravity and light this slow, light falls noticeably as it travels: a level gaze meets only paving, and the street appears overhead.
+
+![The same instant with gravity, looking up](docs/media/still_c5_gravity.jpg)
+
+[Watch the gravity clip (1080p, 6 MB)](docs/media/street_c5_15s_gravity.mp4)
+
+This is the same place and compass direction as the main picture, but tilted up by 58° with a wider lens and its own exposure. Light from above gains energy as it falls towards you, so the infrared of the upper storeys shifts into view. Clocks at street level run at only 0.37 of your rate. The clip starts at 21.5 s on the camera's clock, so that two walkers pass by.
+
+## Speeds
+
 | | Speed | $`\gamma`$ | Doppler factor, head-on | Doppler factor, receding |
 |---|---|---|---|---|
 | Walker | 1.4 m/s | 1.04 | 1.33 | 0.75 |
@@ -73,6 +85,8 @@ Add `c=299792458` for ordinary light. `./render help` lists every option, as doe
 python render_all.py stills           # 2560x1440: c = 5 m/s, normal c, c = 5 m/s with gravity
 python render_all.py clip 1080p       # 360 frames, resumes if interrupted
 python render_all.py encode 1080p     # needs ffmpeg on the PATH
+python render_all.py clip 1080p gravity
+python render_all.py encode 1080p gravity
 ```
 
 Add the word `cpu` to use the processor instead of the graphics chip. The 1080p clip took about 13 s a frame, or 80 minutes, on a laptop's integrated Radeon 860M at 16 samples per pixel.
@@ -84,7 +98,7 @@ python test/validate.py               # renderer against independently computed 
 python test/clearance.py              # lists the closest gaps between moving bodies and the street
 ```
 
-`validate.py` makes 18 comparisons covering light delay, contraction, Doppler shift, moving limbs, shadow lag, brightness and light bent by gravity. Add `gpu=1` or `gpu=0` to pick which version is tested. Details are in [docs/PHYSICS.md](docs/PHYSICS.md#checks).
+`validate.py` makes 22 comparisons covering light delay, contraction, Doppler shift, moving limbs, shadow lag, brightness and light bent by gravity. Add `gpu=1` or `gpu=0` to pick which version is tested. Details are in [docs/PHYSICS.md](docs/PHYSICS.md#checks).
 
 ## Layout
 
@@ -103,7 +117,7 @@ python test/clearance.py              # lists the closest gaps between moving bo
 ## Status
 
 - The main scene is finished. At 16 samples per pixel, the light that fast cars throw on the road ahead of them is blotchy in a few frames.
-- Uniform gravity is implemented and passes its checks, but its final pictures are still being made, so none are shown here.
+- The gravity still and clip are finished. A few thin dark slits remain in one walker's hair near the end of the clip.
 
 ## Licence
 
