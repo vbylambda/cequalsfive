@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A street at 5 m/s light</title>
 <meta name="description" content="What an ordinary high street would look like if light travelled at 5 metres per second. Simulated stills and a 15 second clip, with an explanation of every effect.">
+<meta name="author" content="Alex Hicks">
+<link rel="canonical" href="https://vbylambda.github.io/cequalsfive/">
+<link rel="preload" href="site/serif.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:title" content="A street where light travels at 5 m/s">
 <meta property="og:description" content="Simulated stills and a 15 second clip of an ordinary street, with an explanation of every effect.">
@@ -20,7 +23,7 @@
   <h1>A street where light travels at 5 m/s</h1>
   <div>
     <p class="abstract">This is a simulation of an ordinary high street as it would look from the pavement if light moved at a running pace. Walkers reach 0.3 of the speed of light, cyclists 0.7 and cars 0.9, so the effects of special relativity are visible everywhere.</p>
-    <p class="by"><span><a href="https://github.com/vbylambda">vbylambda</a>, December 2026</span> <a href="https://github.com/vbylambda/cequalsfive">Source code</a> <a href="https://github.com/vbylambda/cequalsfive/blob/main/docs/PHYSICS.md">Physics notes</a></p>
+    <p class="by"><span>Alex Hicks, December 2026</span> <a href="https://github.com/vbylambda/cequalsfive">Source code</a> <a href="https://github.com/vbylambda/cequalsfive/blob/main/docs/PHYSICS.md">Physics notes</a></p>
   </div>
 </header>
 
@@ -32,10 +35,11 @@
   <i class="handle" aria-hidden="true"></i>
   <input id="split" type="range" min="0" max="100" step="0.5" value="57" aria-label="Share of the picture shown with light at 5 metres per second">
 </div>
-<figcaption class="band cap"><b>Figure 1.</b> The same instant with <math><mi>c</mi><mo>=</mo><mn>5</mn><mspace width="0.2em"/><mtext>m/s</mtext></math> (left) and with normal light (right). Drag the handle to compare. Exposure and colour processing are identical.</figcaption>
+<figcaption class="band cap"><b>Figure 1.</b> The same instant with <math><mi>c</mi><mo>=</mo><mn>5</mn><mspace width="0.2em"/><mtext>m/s</mtext></math> (left) and with normal light (right). Drag the handle to compare, or open either picture at full size: <a href="media/still_c5.jpg">5&nbsp;m/s</a>, <a href="media/still_normal_c.jpg">normal light</a>. Exposure and colour processing are identical.</figcaption>
 </figure>
 
 <main>
+<nav class="band contents" aria-label="Contents"><a href="#picture">1. Picture</a><a href="#street">2. Clip</a><a href="#colour">3. Colour</a><a href="#position">4. Position</a><a href="#gravity">5. Gravity</a><a href="#method">6. Method</a><a href="#questions">7. Questions</a><a href="#limits">8. Limits</a><a href="#references">References</a></nav>
 <section class="band" id="picture">
   <h2>1. Reading the picture</h2>
   <p class="lead">Buildings, trees and parked cars look normal because they are at rest relative to the viewer. Everything unusual in the picture belongs to something that moves.</p>
@@ -52,7 +56,7 @@
   <p class="cap"><b>Figure 2.</b> Four details from the <math><mi>c</mi><mo>=</mo><mn>5</mn><mspace width="0.2em"/><mtext>m/s</mtext></math> still.</p>
 </section>
 
-<section class="band" id="clip-section">
+<section class="band" id="street">
   <h2>2. Fifteen seconds on the street</h2>
   <p class="lead">The clip runs in real time. The map beneath it follows along and shows the street from above: where each car, cyclist and walker <em>appears</em> to be, and where it <em>is</em> at that moment.</p>
   <figure>
@@ -61,7 +65,7 @@
     <svg id="map" role="img" aria-label="Map of the street from above, showing apparent and actual positions"></svg>
     <div class="mapfoot"><p class="key"><span><b class="k seen"></b>Apparent, approaching</span><span><b class="k gone"></b>Apparent, receding</span><span><b class="k real"></b>Actual position</span></p><output id="clock">7.5 s</output></div>
   </div>
-  <figcaption class="cap"><b>Figure 3.</b> The clip, with apparent and actual positions computed in the browser from the scene’s own coordinates and speeds. Markers are not drawn to length. The pale wedge is the camera’s field of view. Some fast cars have no apparent marker because their light is still arriving from beyond the edge of the map.</figcaption>
+  <figcaption class="cap"><b>Figure 3.</b> The clip, with apparent and actual positions computed in the browser from the scene’s own coordinates and speeds. Markers are not drawn to length. The pale wedge is the camera’s field of view. Some fast cars have no apparent marker because their light is still arriving from beyond the edge of the map. <a href="media/street_c5_15s.mp4">Download the clip</a> (10&nbsp;MB).</figcaption>
   </figure>
 </section>
 
@@ -80,7 +84,7 @@
       <input id="speed" type="range" min="-4.8" max="4.8" step="0.1" value="4.5">
       <svg id="shift" role="img" aria-labelledby="shifttext"></svg>
       <p id="shifttext" aria-live="polite"></p>
-      <figcaption class="cap"><b>Figure 4.</b> Where visible light started out, for straight-line motion towards or away from the viewer. Emitted wavelengths are measured in the object’s own frame.</figcaption>
+      <figcaption class="cap"><b>Figure 4.</b> Where visible light started out, for straight-line motion towards or away from the viewer. The scale is in µm. Emitted wavelengths are measured in the object’s own frame.</figcaption>
     </figure>
   </div>
   <div class="tablewrap"><table>
@@ -125,8 +129,25 @@
   </div>
 </section>
 
+<section class="band" id="method">
+  <h2>6. Method</h2>
+  <div class="two">
+    <div>
+      <p>The pictures come from a purpose-built spectral path tracer. Each light ray is followed backwards from the eye, carrying a position, a time and a set of wavelengths. Because materials can be shifted so far, surfaces, sunlight and heat are modelled from 0.05 to 30&nbsp;µm, not over visible light alone.</p>
+      <p>The street, vehicles and people are ordinary 3D models with their everyday shapes and materials. The contraction, colours, brightness and delays are not added separately. They follow from the steps listed here.</p>
+      <p>The clip has 360 frames. Each took about 13&nbsp;seconds on a laptop’s integrated graphics chip.</p>
+    </div>
+    <ol class="steps">
+      <li>After travelling a distance <math><mi>d</mi></math>, the ray is <math><mi>d</mi><mo>/</mo><mi>c</mi></math> further in the past. Moving objects are placed where they were at that time.</li>
+      <li>At a moving object, the ray is Lorentz-transformed into the object’s own frame. The hit and the reflection are worked out there, where the object has its normal shape and material.</li>
+      <li>Transforming back changes the ray’s direction and wavelength. The quantity <math><msub><mi>I</mi><mi>λ</mi></msub><msup><mi>λ</mi><mn>5</mn></msup></math> is the same in every frame, which fixes the brightness.</li>
+      <li>This repeats at each bounce until the ray reaches the sun, the sky, a lamp or a warm surface.</li>
+    </ol>
+  </div>
+</section>
+
 <section class="band" id="questions">
-  <h2>6. Common questions</h2>
+  <h2>7. Common questions</h2>
   <div class="qa">
     <div><h3>Can two cars approach each other at 0.9 of light speed each?</h3><p>Yes. Seen from the pavement, the gap between them closes at 1.8 times the speed of light, which is allowed because no single object moves that fast. Seen from either car, the other approaches at 99.4% of the speed of light, not 180%.</p></div>
     <div><h3>Why is there no car going faster than light?</h3><p>It cannot be done consistently. The picture is made by working out how light meets each object in that object’s own frame of reference, and nothing faster than light has one.</p></div>
@@ -136,7 +157,7 @@
 </section>
 
 <section class="band" id="limits">
-  <h2>7. Validation and limits</h2>
+  <h2>8. Validation and limits</h2>
   <div class="three">
     <div><h3>Checked</h3><p>The renderer is compared with answers worked out separately, in 18 comparisons. They cover light delay, contraction, colour shift, moving limbs, shadows, brightness and light bent by gravity.</p></div>
     <div><h3>Estimated</h3><p>The kind of colour shift is well founded, but exact hues are not certain. How brick, paint, cloth and rubber reflect ultraviolet and infrared is partly estimated [3].</p></div>
@@ -148,15 +169,15 @@
 <section class="band" id="references">
   <h2>References</h2>
   <ol>
-    <li>R. Penrose, “The apparent shape of a relativistically moving sphere”, <cite>Mathematical Proceedings of the Cambridge Philosophical Society</cite> 55, 137–139 (1959).</li>
-    <li>J. Terrell, “Invisibility of the Lorentz contraction”, <cite>Physical Review</cite> 116, 1041–1045 (1959).</li>
+    <li>R. Penrose, “The apparent shape of a relativistically moving sphere”, <cite>Mathematical Proceedings of the Cambridge Philosophical Society</cite> 55, 137–139 (1959). <a href="https://doi.org/10.1017/S0305004100033776">doi:10.1017/S0305004100033776</a></li>
+    <li>J. Terrell, “Invisibility of the Lorentz contraction”, <cite>Physical Review</cite> 116, 1041–1045 (1959). <a href="https://doi.org/10.1103/PhysRev.116.1041">doi:10.1103/PhysRev.116.1041</a></li>
     <li><a href="https://github.com/vbylambda/cequalsfive/blob/main/models/SPECTRA.md">Sources for the sunlight, air and material spectra</a>, with each one marked as measured, computed, digitised or estimated.</li>
   </ol>
 </section>
 </main>
 
 <footer class="band">
-  <p>Full size: <a href="media/still_c5.jpg">still at 5 m/s</a>, <a href="media/still_normal_c.jpg">still with normal light</a>, <a href="media/street_c5_15s.mp4">15 second clip</a> (10 MB). Code released under the <a href="https://github.com/vbylambda/cequalsfive/blob/main/LICENSE">GPL-3.0</a>.</p>
+  <p>Alex Hicks, 2026. <a href="https://github.com/vbylambda/cequalsfive">Source code</a> released under the <a href="https://github.com/vbylambda/cequalsfive/blob/main/LICENSE">GPL-3.0</a>.</p>
 </footer>
 <script src="site/site.js"></script>
 </body>

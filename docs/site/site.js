@@ -53,7 +53,8 @@ draw(map, W => {
       const [l, w] = SIZE[m.k], box = `x="${-l * s / 2}" y="${-w * s / 2}" width="${l * s}" height="${w * s}" rx="${Math.min(w * s / 2, m.k === 'car' ? 4 : 9)}"`;
       return `<g><line stroke="#fff" stroke-width="1" opacity=".45"/><rect ${box} fill="none" stroke="#f5c518" stroke-width="1.5" stroke-dasharray="4 2.5"/><rect ${box}/></g>`;
     }).join('')
-    + `<circle cx="${X(0)}" cy="${Y(0.1)}" r="6" fill="#fff" stroke="#761f34" stroke-width="3"/><text x="${X(0) - 11}" y="${Y(0.1) + 5}" text-anchor="end" font-size="15" font-weight="700" fill="#1d1a1b">Viewer</text>`;
+    + `<circle cx="${X(0)}" cy="${Y(0.1)}" r="6" fill="#fff" stroke="#761f34" stroke-width="3"/><text x="${X(0) - 11}" y="${Y(0.1) + 5}" text-anchor="end" font-size="15" font-weight="700" fill="#1d1a1b">Viewer</text>`
+    + `<path d="M${W - 14 - 10 * s} ${Y(-13)}v5h${10 * s}v-5" fill="none" stroke="#1d1a1b" stroke-width="2"/><text x="${W - 14 - 5 * s}" y="${Y(-13) - 1}" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1a1b">10 m</text>`;
   const g = [...map.querySelectorAll('g')];
   place = () => {
     const t = time();
@@ -81,15 +82,17 @@ const drawShift = () => {
   const W = shift.clientWidth, v = +speed.value, b = v / C, D = Math.sqrt((1 + b) / (1 - b));
   if (!W) return;
   const L0 = Math.log(0.06), L1 = Math.log(5), X = l => 8 + (Math.log(l) - L0) / (L1 - L0) * (W - 16), a = 0.4, z = 0.7;
-  const H = 190, y1 = 34, y2 = 122, h = 30;
+  const H = 208, y1 = 34, y2 = 122, h = 30;
   shift.setAttribute('viewBox', `0 0 ${W} ${H}`);
   shift.style.height = H + 'px';
-  const zone = (p, q, f, n) => `<rect x="${X(p)}" y="${y2}" width="${X(q) - X(p)}" height="${h}" fill="${f}"/><text x="${(X(p) + X(q)) / 2}" y="${y2 + h + 18}" text-anchor="middle" font-size="14" fill="#1d1a1b">${n}</text>`;
+  const zone = (p, q, f, n) => `<rect x="${X(p)}" y="${y2}" width="${X(q) - X(p)}" height="${h}" fill="${f}"/><text x="${(X(p) + X(q)) / 2}" y="${y2 + h + 44}" text-anchor="middle" font-size="14" font-weight="600" fill="#4b535b">${n}</text>`;
+  const ticks = [0.1, 0.2, 0.4, 0.7, 1, 2, 4].filter(l => W > 420 || (l !== 1 && l !== 0.2)).map(l => `<path d="M${X(l)} ${y2 + h}v7" stroke="#1b1f24"/><text x="${X(l)}" y="${y2 + h + 22}" text-anchor="middle" font-size="14" fill="#1b1f24">${l}</text>`).join('');
   shift.innerHTML = `<defs><linearGradient id="rb"><stop offset="0" stop-color="#5b21d6"/><stop offset=".25" stop-color="#1f6fff"/><stop offset=".45" stop-color="#12b76a"/><stop offset=".65" stop-color="#ffd21f"/><stop offset=".8" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d3122a"/></linearGradient></defs>`
-    + zone(0.06, a, '#cbbfe6', 'Ultraviolet') + zone(a, z, 'url(#rb)', 'Visible') + zone(z, 5, '#e6c3bf', 'Infrared')
+    + zone(0.06, a, '#cbbfe6', 'Ultraviolet') + zone(a, z, 'url(#rb)', '') + zone(z, 5, '#e6c3bf', 'Infrared')
     + `<polygon points="${X(a)},${y1 + h} ${X(z)},${y1 + h} ${X(z * D)},${y2} ${X(a * D)},${y2}" fill="#761f34" opacity=".18"/>`
+    + ticks
     + `<rect x="${X(a)}" y="${y1}" width="${X(z) - X(a)}" height="${h}" fill="url(#rb)"/>`
-    + `<text x="${X(a)}" y="22" font-size="15" font-weight="700" fill="#1d1a1b" text-anchor="middle">Reaches the eye</text>`
+    + `<text x="${X(a)}" y="22" font-size="15" font-weight="700" fill="#1d1a1b" text-anchor="middle">Visible light at the eye</text>`
     + `<rect x="${X(a * D)}" y="${y2 - 3}" width="${X(z * D) - X(a * D)}" height="${h + 6}" fill="none" stroke="#761f34" stroke-width="4"/>`
     + `<text x="8" y="${y2 - 10}" font-size="15" font-weight="700" fill="#1d1a1b"${X(a * D) < 130 ? ' display="none"' : ''}>Emitted by the object</text>`;
   $('speedtext').textContent = v === 0 ? '0 m/s' : `${Math.abs(v).toFixed(1)} m/s ${v > 0 ? 'towards the viewer' : 'away'} (${Math.round(Math.abs(b) * 100)}% of c)`;
