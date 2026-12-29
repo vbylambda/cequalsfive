@@ -1,0 +1,59 @@
+st_asphalt coat .075 .075 .077 asphalt tex=asphalt rough=.8 relief=3 T=306
+st_line diffuse .62 .62 .60 mineral tex=noise scale=9 amp=.7 c2=.25,.25,.25 T=303 relief=.6
+st_yellow diffuse .62 .42 .06 mineral tex=noise scale=9 amp=.6 c2=.25,.2,.1 T=303 relief=.6
+st_pave coat .36 .345 .32 mineral tex=pave rough=.8 c2=.09,.085,.08 T=302 relief=2.5
+st_kerb coat .34 .33 .32 mineral tex=kerb rough=.7 T=302 relief=2.5
+st_iron coat .03 .03 .032 dark rough=.45 T=303 relief=.4 dirt=.5
+st_black coat .012 .013 .015 dark rough=.28 T=303 relief=.03 dirt=.25
+st_green coat .015 .06 .035 paint rough=.25 T=302 relief=.03 dirt=.25
+st_redpaint coat .42 .015 .012 paint rough=.2 T=302 relief=.03 dirt=.2
+st_navy coat .015 .025 .07 paint rough=.25 T=300 relief=.03 dirt=.2
+st_cream coat .62 .56 .44 paint rough=.3 T=300 relief=.03 dirt=.3
+st_teal coat .02 .13 .14 paint rough=.25 T=300 relief=.03 dirt=.2
+st_burg coat .13 .012 .02 paint rough=.25 T=300 relief=.03 dirt=.2
+st_white coat .70 .70 .68 paint rough=.35 T=299 relief=.04 dirt=.3
+st_grey coat .10 .105 .11 paint rough=.3 T=300 relief=.03 dirt=.25
+st_steel metal .6 .6 .6 metal rough=.3 T=300 dirt=.2
+st_brickred diffuse .33 .115 .068 mineral tex=brick c2=.36,.33,.29 T=302 relief=4
+st_brickyel diffuse .42 .30 .165 mineral tex=brick c2=.34,.31,.27 T=302 relief=4
+st_brickbrn diffuse .24 .11 .075 mineral tex=brick c2=.30,.27,.24 T=302 relief=4.5
+st_stucco diffuse .70 .66 .57 mineral tex=stucco c2=.35,.32,.26 T=301 relief=1.2
+st_stuccob diffuse .42 .52 .58 mineral tex=stucco c2=.3,.32,.32 T=301 relief=.8
+st_stuccop diffuse .68 .47 .42 mineral tex=stucco c2=.35,.27,.24 T=301 relief=1
+st_stone diffuse .50 .45 .36 mineral tex=stucco c2=.20,.18,.15 T=301 relief=1
+st_conc diffuse .34 .33 .31 mineral tex=stucco c2=.16,.155,.15 T=301 relief=1
+st_slate coat .07 .075 .09 mineral rough=.5 tex=tile T=308 relief=7
+st_lead diffuse .16 .165 .175 mineral tex=streak T=306 relief=1
+st_glass glass 0 0 0 dark ior=1.52 trans=.88 wavy=.0025
+st_room diffuse .22 .20 .18 mineral T=295
+st_roomlt diffuse .62 .58 .52 mineral T=295
+st_curtain diffuse .62 .58 .50 fabric tex=streak T=296 thin=.35
+st_curtainb diffuse .16 .22 .30 fabric tex=streak T=296 thin=.15
+st_blind diffuse .66 .65 .62 fabric T=297 thin=.25
+st_floor coat .25 .15 .08 mineral rough=.3 tex=wood T=295 relief=.4
+st_panel emit .6 .6 .6 mineral emT=4000 power=5e-5
+st_lampwarm emit .6 .5 .4 mineral emT=2800 power=2e-4
+st_clock diffuse .80 .79 .74 paint tex=clock c2=.015,.015,.015 off=36510 T=300
+st_clockgold metal .85 .55 .18 metal rough=.3 T=300
+st_bark diffuse .17 .135 .10 plant tex=noise scale=16 amp=.8 c2=.34,.31,.24 T=299 relief=5
+st_leaf coat .055 .135 .022 plant tex=leaf T=298 rough=.45 thin=.5
+st_leafd coat .035 .095 .02 plant tex=leaf T=298 rough=.45 thin=.45
+st_flowr diffuse .55 .03 .08 plant tex=leaf T=298 thin=.5
+st_soil diffuse .06 .04 .028 mineral T=300
+st_tlg emit .02 .02 .02 dark led=.505 ledw=.014 power=1.2e-4 from=-4.2
+st_tlred emit .10 .01 .01 dark led=.630 ledw=.010 power=1.8e-4 until=-4.2
+st_tlamb emit .10 .05 .01 dark led=.590 ledw=.010 power=1.0e-4 from=-6.2 until=-4.2
+st_p0 diffuse .55 .08 .05 paint
+st_p1 diffuse .08 .22 .45 paint
+st_p2 diffuse .62 .48 .10 paint
+st_p3 diffuse .12 .32 .14 paint
+st_p4 diffuse .65 .62 .58 paint
+st_p5 diffuse .30 .14 .35 paint
+st_p6 diffuse .10 .09 .09 paint
+st_wood coat .30 .17 .08 mineral rough=.5 tex=wood T=300 relief=1
+st_grass diffuse .09 .13 .05 plant tex=noise scale=.6 amp=.7 c2=.16,.15,.10 T=300 relief=15
+# canvas awnings: sun shines through
+st_awncream diffuse .62 .56 .44 fabric T=301 thin=.25 dirt=.25
+st_awnteal diffuse .02 .13 .14 fabric T=303 thin=.12 dirt=.15
+st_awnnavy diffuse .015 .025 .07 fabric T=304 thin=.10 dirt=.15
+st_awngreen diffuse .015 .06 .035 fabric T=303 thin=.10 dirt=.15

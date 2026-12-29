@@ -1,0 +1,22 @@
+# street trees, ironwork, planters (rgb = linear albedo). tex=leaf: u = tone (brighter veins), v = hue
+tr_bark diffuse .150 .128 .098 fabric tex=noise scale=26 amp=.75 c2=.27,.25,.20 relief=1.2 T=299
+tr_barko diffuse .230 .215 .125 fabric tex=noise scale=14 amp=.7 c2=.30,.29,.19 relief=.4 T=299
+tr_barkc diffuse .430 .400 .285 fabric tex=noise scale=14 amp=.6 c2=.33,.32,.20 relief=.4 T=299
+tr_twig diffuse .120 .095 .060 fabric T=298
+tr_petiole diffuse .150 .190 .060 plant T=298
+tr_leaf coat .062 .132 .030 plant rough=.45 tex=leaf thin=.45 T=298
+tr_leafl coat .082 .165 .036 plant rough=.42 tex=leaf thin=.5 T=298
+tr_leafd coat .040 .096 .025 plant rough=.40 tex=leaf thin=.4 T=298
+tr_leafy coat .290 .250 .040 plant rough=.5 tex=leaf thin=.5 T=298
+tr_leafb diffuse .200 .115 .045 fabric tex=leaf T=300
+tr_soil diffuse .060 .042 .030 mineral tex=noise scale=60 amp=.8 c2=.025,.018,.013 relief=4 T=300
+tr_iron coat .016 .017 .019 dark rough=.38 dirt=.3 T=303
+tr_wood coat .22 .135 .075 fabric rough=.55 tex=wood T=300
+tr_stem diffuse .110 .170 .055 plant T=298
+tr_gerl coat .070 .160 .040 plant rough=.55 tex=leaf thin=.4 T=298
+tr_gerd coat .050 .115 .034 plant rough=.55 tex=leaf thin=.4 T=298
+tr_ivy coat .040 .098 .030 plant rough=.32 tex=leaf thin=.25 T=298
+tr_ivyd coat .028 .070 .024 plant rough=.30 tex=leaf thin=.25 T=298
+tr_petr diffuse .52 .016 .022 plant tex=leaf thin=.4 T=298
+tr_petp diffuse .62 .15 .27 plant tex=leaf thin=.45 T=298
+tr_petw diffuse .70 .68 .62 plant tex=leaf thin=.45 T=298

@@ -1,0 +1,3 @@
+numpy>=2.0      # scene building and image processing
+pillow          # writing PNG files
+scipy           # tests only

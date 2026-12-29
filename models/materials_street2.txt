@@ -1,0 +1,100 @@
+# shop fittings, stock and street clutter (street.py, shops.py)
+lm_cool emit .8 .8 .8 mineral emT=4000 power=2.8e-5
+lm_day emit .8 .8 .8 mineral emT=5000 power=8e-6
+lm_warm emit .8 .75 .65 mineral emT=3000 power=2.6e-4
+lm_globe emit .8 .75 .65 mineral emT=2700 power=5e-4
+lm_screen emit .03 .03 .03 dark emT=6500 power=1.0e-7
+lm_green emit .02 .10 .04 dark led=.52 ledw=.02 power=8e-6
+wl_white diffuse .74 .73 .70 mineral T=295
+wl_cream diffuse .68 .60 .46 mineral T=295
+wl_green diffuse .16 .24 .17 mineral T=295
+wl_blue diffuse .22 .34 .44 mineral T=295
+wl_red diffuse .30 .07 .05 mineral T=295
+wl_dark diffuse .07 .065 .06 mineral T=295
+wl_yel diffuse .62 .44 .14 mineral T=295
+wl_ceil diffuse .78 .77 .74 mineral T=296
+fl_oak coat .36 .23 .12 mineral rough=.35 tex=wood T=295
+fl_dark coat .13 .075 .04 mineral rough=.35 tex=wood T=295
+fl_check coat .62 .60 .56 mineral rough=.22 tex=check scale=2.5 c2=.05,.05,.05 T=295
+fl_grey coat .34 .34 .33 mineral rough=.35 tex=noise scale=20 amp=.4 c2=.24,.24,.23 T=295
+wd_oak coat .40 .26 .14 mineral rough=.45 tex=wood T=296
+wd_dark coat .11 .055 .028 mineral rough=.4 tex=wood T=296
+wd_white coat .72 .71 .68 paint rough=.4 T=296
+wd_blue coat .08 .17 .25 paint rough=.4 T=296
+wd_ply diffuse .52 .38 .22 mineral tex=wood T=297
+marble coat .70 .69 .67 mineral rough=.12 tex=noise scale=6 amp=.35 c2=.42,.42,.44 T=295
+mt_brass metal .78 .56 .24 metal rough=.25 T=296
+mt_steel metal .62 .62 .62 metal rough=.22 T=296
+mt_zinc metal .50 .52 .53 metal rough=.45 T=297
+mt_copper metal .80 .42 .28 metal rough=.3 T=296
+pl_black coat .015 .015 .016 dark rough=.4 T=297
+pl_white coat .74 .74 .72 paint rough=.3 T=296
+pl_red coat .50 .03 .025 paint rough=.25 T=297
+pl_blue coat .04 .13 .40 paint rough=.25 T=297
+pl_yel coat .70 .46 .04 paint rough=.3 T=297
+pl_grn coat .05 .28 .10 paint rough=.3 T=297
+bk_a diffuse .34 .06 .045 paint tex=leaf T=296
+bk_b diffuse .05 .11 .26 paint tex=leaf T=296
+bk_c diffuse .60 .52 .36 paint tex=leaf T=296
+bk_d diffuse .06 .19 .11 paint tex=leaf T=296
+bk_e diffuse .72 .70 .64 paint tex=leaf T=296
+bk_f diffuse .11 .05 .15 paint tex=leaf T=296
+bk_g diffuse .62 .30 .05 paint tex=leaf T=296
+bk_h diffuse .03 .033 .04 paint tex=leaf T=296
+bk_i diffuse .10 .34 .38 paint tex=leaf T=296
+paper diffuse .74 .70 .60 paint T=297
+card diffuse .44 .30 .17 paint T=298
+pr_tom coat .52 .035 .018 plant rough=.25 tex=leaf T=297
+pr_ora coat .80 .28 .02 plant rough=.45 tex=leaf T=297
+pr_lem coat .82 .62 .06 plant rough=.4 tex=leaf T=297
+pr_app coat .30 .42 .06 plant rough=.25 tex=leaf T=297
+pr_red coat .42 .05 .04 plant rough=.22 tex=leaf T=297
+pr_aub coat .045 .012 .05 plant rough=.15 tex=leaf T=297
+pr_pot diffuse .44 .32 .18 plant tex=leaf T=297
+pr_cab diffuse .22 .38 .12 plant tex=leaf T=297
+pr_car diffuse .72 .24 .03 plant tex=leaf T=297
+pr_oni coat .52 .30 .12 plant rough=.35 tex=leaf T=297
+br_a diffuse .46 .25 .095 plant tex=leaf T=300
+br_b diffuse .32 .145 .05 plant tex=leaf T=300
+br_c diffuse .62 .42 .20 plant tex=leaf T=300
+br_ice coat .80 .72 .66 paint rough=.3 T=296
+flw_r diffuse .56 .03 .07 plant tex=leaf T=297
+flw_p diffuse .72 .26 .40 plant tex=leaf T=297
+flw_w diffuse .80 .78 .72 plant tex=leaf T=297
+flw_y diffuse .80 .56 .05 plant tex=leaf T=297
+flw_v diffuse .30 .15 .50 plant tex=leaf T=297
+flw_o diffuse .78 .27 .04 plant tex=leaf T=297
+pl_leaf diffuse .060 .155 .035 plant tex=leaf T=297 thin=.35
+pl_leafb diffuse .12 .22 .11 plant tex=leaf T=297 thin=.35
+lf_dry diffuse .30 .17 .06 plant tex=leaf T=302
+bt_grn coat .025 .09 .03 paint rough=.08 T=296
+bt_amb coat .20 .07 .015 paint rough=.08 T=296
+bt_clr coat .46 .50 .48 paint rough=.08 T=296
+bt_red coat .16 .015 .02 paint rough=.08 T=296
+cl_navy diffuse .035 .05 .11 fabric tex=cloth T=296
+cl_grey diffuse .20 .20 .21 fabric tex=cloth T=296
+cl_wht diffuse .72 .72 .70 fabric tex=cloth T=296
+cl_cam diffuse .42 .29 .16 fabric tex=cloth T=296
+cl_red diffuse .32 .04 .05 fabric tex=cloth T=296
+cl_blu diffuse .22 .36 .55 fabric tex=cloth T=296
+cl_net diffuse .74 .73 .70 fabric T=297 thin=.5
+cl_grn diffuse .10 .17 .10 fabric tex=cloth T=296
+cl_pat diffuse .46 .20 .14 fabric tex=noise scale=16 amp=1 c2=.55,.50,.36 T=296
+fur diffuse .36 .20 .09 fabric tex=cloth T=296
+rubber diffuse .03 .03 .032 dark T=299
+mirror metal .88 .88 .88 metal rough=.03 T=295
+pig_g diffuse .16 .17 .20 paint tex=leaf T=309
+pig_d coat .05 .07 .07 paint rough=.35 T=309
+tactile diffuse .52 .42 .27 mineral tex=noise scale=30 amp=.4 c2=.36,.30,.20 T=302
+cabinet coat .06 .11 .075 paint rough=.45 T=303
+grime diffuse .05 .05 .05 mineral T=302
+sg_bills diffuse 1 1 1 paint img=mesh/sg_bills.ppm T=299
+sg_hours coat 1 1 1 paint rough=.3 img=mesh/sg_hours.ppm T=299
+sg_door coat 1 1 1 paint rough=.3 img=mesh/sg_door.ppm T=299
+sg_menu diffuse 1 1 1 paint img=mesh/sg_menu.ppm T=296
+sg_price coat 1 1 1 paint rough=.4 img=mesh/sg_price.ppm T=298
+sg_covers coat 1 1 1 paint rough=.3 img=mesh/sg_covers.ppm T=297
+sg_lps coat 1 1 1 paint rough=.3 img=mesh/sg_lps.ppm T=297
+sg_eye diffuse 1 1 1 paint img=mesh/sg_eye.ppm T=296
+sg_road coat 1 1 1 paint rough=.35 img=mesh/sg_road.ppm T=301
+sg_num coat 1 1 1 paint rough=.3 img=mesh/sg_num.ppm T=300

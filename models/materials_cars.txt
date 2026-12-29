@@ -1,0 +1,114 @@
+# cars.py materials
+car_blacktrim coat .022 .022 .023 dark rough=.5
+car_gloss coat .008 .008 .009 dark rough=.06
+car_gap diffuse .006 .006 .006 black
+car_grille diffuse .008 .008 .008 dark T=330
+car_rubber coat .015 .015 .015 dark rough=.45
+car_well diffuse .012 .012 .012 dark T=305
+car_dash coat .028 .028 .030 dark rough=.5
+car_glass glass .9 .9 .9 mineral trans=.86
+car_glass_priv glass .9 .9 .9 mineral trans=.25
+car_chrome metal .86 .87 .88 chrome rough=.06
+car_satin metal .55 .56 .57 metal rough=.30
+car_mirror metal .88 .89 .90 chrome rough=.01
+car_lamp emit .5 .5 .5 mineral emT=3000 power=0.05 exp=20
+car_drl coat .72 .73 .75 paint rough=.08
+car_tail coat .50 .012 .010 paint rough=.10
+car_taillit emit .30 .006 .006 paint led=.63 ledw=.012 power=.0002
+car_tailclear coat .55 .53 .53 paint rough=.06
+car_indicator coat .50 .16 .02 paint rough=.06
+car_indicator_off coat .45 .14 .02 paint rough=.08
+car_reflector coat .28 .006 .006 paint rough=.12
+car_gloss_w coat .01 .01 .01 dark rough=.08 wheel=1
+car_hubd metal .16 .15 .14 metal rough=.55 wheel=1 T=320
+car_caliper metal .28 .28 .28 metal rough=.5 T=330
+car_skin diffuse .45 .27 .19 skin T=306
+car_hair diffuse .035 .022 .015 hair T=300
+car_shirt diffuse .16 .20 .28 fabric tex=cloth T=300
+car_trouser diffuse .03 .035 .05 fabric tex=cloth T=300
+car_plate_f_hatch_red coat .8 .8 .8 paint rough=.15 img=mesh/plate_f_hatch_red.ppm
+car_plate_r_hatch_red coat .8 .6 .02 paint rough=.15 img=mesh/plate_r_hatch_red.ppm
+car_plate_f_hatch_blue coat .8 .8 .8 paint rough=.15 img=mesh/plate_f_hatch_blue.ppm
+car_plate_r_hatch_blue coat .8 .6 .02 paint rough=.15 img=mesh/plate_r_hatch_blue.ppm
+car_plate_f_suv_white coat .8 .8 .8 paint rough=.15 img=mesh/plate_f_suv_white.ppm
+car_plate_r_suv_white coat .8 .6 .02 paint rough=.15 img=mesh/plate_r_suv_white.ppm
+car_plate_f_suv_grey coat .8 .8 .8 paint rough=.15 img=mesh/plate_f_suv_grey.ppm
+car_plate_r_suv_grey coat .8 .6 .02 paint rough=.15 img=mesh/plate_r_suv_grey.ppm
+car_plate_f_van_white coat .8 .8 .8 paint rough=.15 img=mesh/plate_f_van_white.ppm
+car_plate_r_van_white coat .8 .6 .02 paint rough=.15 img=mesh/plate_r_van_white.ppm
+car_shirt2 diffuse .34 .32 .29 fabric tex=cloth T=300
+car_shirt3 diffuse .20 .06 .07 fabric tex=cloth T=300
+car_paint_red coat .42 .010 .012 paint rough=.05 flake=.12 dirt=.12
+car_paint_blue coat .012 .050 .19 paint rough=.06 flake=.25 dirt=.35
+car_paint_white coat .74 .74 .72 paint rough=.05 flake=.15 dirt=.12
+car_paint_grey coat .045 .050 .056 paint rough=.05 flake=.8 dirt=.35
+car_paint_black coat .006 .006 .007 paint rough=.05 flake=.2 dirt=.12
+car_livery coat .74 .74 .72 paint rough=.05 dirt=.12 img=mesh/livery_van.ppm
+car_tyre coat .018 .018 .018 dark rough=.62 wheel=1 T=310 dirt=.12
+car_tyre_let coat .021 .021 .021 dark rough=.5 wheel=1 T=310 tex=spokes nsp=30 sw=.0052 power=.0085 hub=.05 rim=2 amp=.4
+car_tread64 coat .019 .019 .019 dark rough=.7 wheel=1 T=312 tex=spokes nsp=78 sw=.0092 hub=.05 rim=2 amp=.5 dirt=.12
+car_tread64b coat .013 .013 .013 dark rough=.8 wheel=1 T=312 tex=spokes nsp=78 sw=.0092 hub=.05 rim=2 amp=3
+car_tread72 coat .019 .019 .019 dark rough=.7 wheel=1 T=312 tex=spokes nsp=90 sw=.0082 hub=.05 rim=2 amp=.5 dirt=.12
+car_gapw diffuse .010 .010 .010 dark wheel=1 T=310
+car_lampin coat .012 .012 .013 dark rough=.25
+car_lampback metal .42 .43 .44 chrome rough=.22
+car_lens coat .010 .011 .013 dark rough=.02
+car_bulb coat .30 .16 .05 mineral rough=.05
+car_rim coat .46 .47 .48 paint rough=.12 wheel=1 dirt=.2
+car_rimdark coat .028 .028 .030 paint rough=.2 flake=.5 wheel=1 dirt=.2
+car_rimpaint coat .29 .30 .31 paint rough=.25 wheel=1 dirt=.4
+car_rimsteel coat .22 .225 .23 paint rough=.35 wheel=1 dirt=.5
+car_rimin metal .20 .20 .21 metal rough=.45 wheel=1 dirt=.4
+car_disc metal .46 .45 .44 metal rough=.28 wheel=1 T=340
+car_disc_e metal .20 .17 .15 metal rough=.6 wheel=1 T=340
+car_caliper_red coat .38 .012 .010 paint rough=.25 T=330
+car_nuts metal .36 .36 .37 metal rough=.35 wheel=1 tex=spokes nsp=5 sw=.0085 hub=.001 rim=2 amp=1.2
+car_sp_twin coat .50 .51 .52 paint rough=.12 flake=.4 wheel=1 tex=spokes nsp=5 sw=.0080 power=.0185 hub=.058 rim=.204 amp=.35
+car_sp_twin_e coat .012 .012 .013 paint rough=.12 wheel=1 tex=spokes nsp=5 sw=.0100 power=.0185 hub=.060 rim=.202 amp=1.2
+car_sp_twin_s coat .012 .012 .013 paint rough=.12 wheel=1 tex=spokes nsp=5 sw=.0100 power=.0185 hub=.060 rim=.202 amp=4
+car_sp_cover coat .29 .30 .31 paint rough=.25 wheel=1 tex=spokes nsp=9 sw=.0240 hub=.078 rim=.190 amp=.7 dirt=.4
+car_sp_cover_e coat .27 .28 .29 paint rough=.25 wheel=1 tex=spokes nsp=9 sw=.0245 hub=.076 rim=.192 amp=2 dirt=.4
+car_sp_cover_s coat .24 .25 .26 paint rough=.3 wheel=1 tex=spokes nsp=9 sw=.0245 hub=.076 rim=.192 amp=4 dirt=.4
+car_sp_turb coat .46 .47 .48 paint rough=.14 flake=.6 wheel=1 tex=spokes nsp=10 sw=.0098 exp=3.2 hub=.062 rim=.213 amp=.5
+car_sp_turb_e coat .42 .43 .44 paint rough=.16 wheel=1 tex=spokes nsp=10 sw=.0112 exp=3.2 hub=.063 rim=.212 amp=1.5
+car_sp_turb_s coat .30 .31 .32 paint rough=.2 wheel=1 tex=spokes nsp=10 sw=.0112 exp=3.2 hub=.063 rim=.212 amp=4
+car_sp_five coat .030 .030 .032 paint rough=.2 flake=.5 wheel=1 tex=spokes nsp=5 sw=.0270 hub=.070 rim=.212 amp=.6
+car_sp_five_e coat .030 .030 .032 paint rough=.2 flake=.5 wheel=1 tex=spokes nsp=5 sw=.0290 hub=.071 rim=.211 amp=1.5
+car_sp_five_s coat .030 .030 .032 paint rough=.2 flake=.5 wheel=1 tex=spokes nsp=5 sw=.0290 hub=.071 rim=.211 amp=4
+car_sp_steel coat .22 .225 .23 paint rough=.35 wheel=1 tex=spokes nsp=12 sw=.0170 hub=.112 rim=.158 amp=.9 dirt=.5
+car_sp_steel_e coat .20 .205 .21 paint rough=.4 wheel=1 tex=spokes nsp=12 sw=.0175 hub=.111 rim=.159 amp=2 dirt=.5
+car_sp_steel_s coat .18 .185 .19 paint rough=.4 wheel=1 tex=spokes nsp=12 sw=.0175 hub=.111 rim=.159 amp=4 dirt=.5
+car_tailguide coat .50 .020 .014 paint rough=.08
+car_plateedge coat .55 .55 .53 paint rough=.2
+car_capw coat .70 .70 .68 paint rough=.25
+car_capy coat .75 .50 .03 paint rough=.25
+car_liner diffuse .040 .040 .042 fabric
+car_liner2 coat .075 .075 .078 dark rough=.55
+car_headliner diffuse .42 .41 .39 fabric tex=cloth
+car_carpet diffuse .030 .030 .032 fabric
+car_ply diffuse .16 .16 .165 mineral
+car_seat diffuse .040 .040 .044 fabric tex=cloth sheen=.2
+car_seat2 diffuse .085 .086 .094 fabric tex=cloth sheen=.2
+car_seat3 diffuse .13 .135 .15 fabric tex=cloth sheen=.2
+car_seatpipe diffuse .16 .16 .16 fabric
+car_pipered diffuse .32 .02 .02 fabric
+car_leather coat .40 .30 .20 fabric rough=.5
+car_leather2 coat .20 .145 .10 fabric rough=.5
+car_belt diffuse .028 .028 .030 fabric sheen=.3
+car_wheelrim coat .020 .020 .021 dark rough=.4
+car_screen coat .012 .016 .022 dark rough=.10
+car_cup coat .62 .56 .46 paint rough=.5
+car_bag diffuse .46 .40 .29 fabric tex=cloth
+car_child diffuse .10 .11 .13 fabric tex=cloth
+car_child2 diffuse .28 .10 .12 fabric tex=cloth
+car_carton diffuse .36 .24 .14 mineral
+car_tape coat .42 .33 .20 mineral rough=.2
+car_coat diffuse .055 .075 .060 fabric tex=cloth
+car_paper diffuse .74 .74 .72 fabric
+car_hat coat .70 .52 .04 paint rough=.3
+car_hivis diffuse .58 .72 .04 fabric
+car_silvertape metal .60 .60 .60 metal rough=.5
+car_boxtop coat .010 .010 .011 paint rough=.14 dirt=.3
+car_alu metal .62 .63 .64 metal rough=.38
+car_pipe coat .17 .175 .18 paint rough=.45 dirt=.4
+car_strap diffuse .50 .16 .02 fabric

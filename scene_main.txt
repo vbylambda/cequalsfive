@@ -1,0 +1,66 @@
+materials models/materials_street.txt
+materials models/materials_street2.txt
+materials models/materials_signs.txt
+materials models/materials_cars.txt
+materials models/materials_people.txt
+static mesh/street.msh
+materials models/materials_trees.txt
+static mesh/trees.msh
+mover mesh/tree_near.msh 5.3 -10.0 0 0 0 0.0 5.0 .3 0
+mover mesh/tree_a.msh 28.2 -10.0 0 0 0 1.1 5.0 .3 0
+mover mesh/tree_b.msh 43.6 -10.0 0 0 0 2.9 5.0 .3 0
+mover mesh/tree_a.msh 64.0 -10.0 0 130 0 3.7 5.0 .3 0
+mover mesh/tree_b.msh 82.0 -10.0 0 215 0 0.6 5.0 .3 0
+mover mesh/car_suv_grey.msh -2 -6.5 0 180 4.5 0 1 0.34 1
+mover mesh/car_hatch_red.msh 5.5 -6.5 0 180 4.5 0 1 0.32 1
+mover mesh/car_van_white.msh 14 -6.5 0 180 4.5 0 1 0.32 1
+mover mesh/car_hatch_blue.msh 20.8 -6.5 0 180 4.5 0 1 0.32 1
+mover mesh/car_suv_white.msh 32 -6.5 0 180 4.5 0 1 0.34 1
+mover mesh/car_hatch_red.msh 39 -6.5 0 180 4.5 0 1 0.32 1
+mover mesh/car_suv_grey.msh 47 -6.5 0 180 4.5 0 1 0.34 1
+mover mesh/car_hatch_blue.msh 54 -6.5 0 180 4.5 0 1 0.32 1
+mover mesh/car_van_white.msh 70 -6.5 0 180 4.5 0 1 0.32 1
+mover mesh/car_suv_white.msh 80 -6.5 0 180 4.5 0 1 0.34 1
+mover mesh/car_van_white.msh 58 -4.0 0 0 4.5 0 1 0.32 1
+mover mesh/car_hatch_blue.msh 27 -4.0 0 0 4.5 0 1 0.32 1
+mover mesh/car_suv_white.msh -7 -4.0 0 0 4.5 0 1 0.34 1
+mover mesh/car_hatch_red.msh -40 -4.0 0 0 4.5 0 1 0.32 1
+mover mesh/car_hatch_blue.msh 11.6 -9.95 0 180 0 0 1 0.32 0
+mover mesh/car_suv_grey.msh 17.2 -9.95 0 180 0 0 1 0.34 0
+mover mesh/car_hatch_red.msh 22.9 -9.95 0 180 0 0 1 0.32 0
+mover mesh/car_van_white.msh 47.6 -9.95 0 180 0 0 1 0.32 0
+mover mesh/car_suv_white.msh 53.6 -9.95 0 180 0 0 1 0.34 0
+mover mesh/car_hatch_blue.msh 59.0 -9.95 0 180 0 0 1 0.32 0
+mover mesh/car_suv_white.msh -11 -9.95 0 180 0 0 1 0.34 0
+mover mesh/cyc_a.msh 9 -2.2 0 0 3.5 0.2 1.5257 .34 1
+mover mesh/cyc_b.msh -14 -2.2 0 0 3.5 0.9 1.5257 .34 1
+mover mesh/cyc_a.msh -38 -2.2 0 0 3.5 0.5 1.5257 .34 1
+mover mesh/cyc_b.msh 10 -8.25 0 180 3.5 0.3 1.5257 .34 1
+mover mesh/cyc_a.msh 37 -8.25 0 180 3.5 0.8 1.5257 .34 1
+mover mesh/cyc_b.msh 55 -8.25 0 180 3.5 0.1 1.5257 .34 1
+mover mesh/ped_c.msh 5.2 0.82 .12 0 1.4 0.1 0.9857 .3 0
+mover mesh/ped_e.msh -6 0.82 .12 0 1.5 0.2 1.0400 .3 0
+mover mesh/ped_b.msh -15 0.82 .12 0 1.4 0.4 0.9571 .3 0
+mover mesh/ped_d.msh 6.6 -0.95 .12 182.5 1.3 0.9 1.0769 .3 0
+mover mesh/ped_a.msh 13.7 -0.285 .12 184.65 1.4 0.35 2.0714 .3 0
+mover mesh/ped_f.msh 17 -0.016 .12 184.65 1.25 0.6 1.8880 .3 0
+mover mesh/ped_b.msh 27 -0.3 .12 180 1.4 0.2 0.9571 .3 0
+mover mesh/ped_e.msh 36 -0.4 .12 180 1.45 0.5 1.0759 .3 0
+mover mesh/ped_a.msh 46 -0.5 .12 180 1.4 0.7 2.0714 .3 0
+mover mesh/ped_b.msh 10.5 -11.7 .12 180 1.4 0.15 0.9571 .3 0
+mover mesh/ped_e.msh 22 -11.75 .12 180 1.45 0.75 1.0759 .3 0
+mover mesh/ped_c.msh 34 -11.7 .12 180 1.4 0.45 0.9857 .3 0
+mover mesh/ped_b.msh 46 -11.7 .12 180 1.4 0.05 0.9571 .3 0
+mover mesh/ped_d.msh 58 -11.6 .12 180 1.3 0.35 1.0769 .3 0
+mover mesh/ped_d.msh 3 -12.65 .12 0 1.35 0.5 1.0370 .3 0
+mover mesh/ped_f.msh 9 -12.75 .12 0 1.25 0.3 1.8880 .3 0
+mover mesh/ped_a.msh -8 -12.6 .12 0 1.4 0.55 2.0714 .3 0
+mover mesh/stand_a.msh 7.9 -13.65 .12 60 0 0 8.0000 .3 0
+mover mesh/stand_b.msh 13.6 1.8 .12 200 0 0 8.0000 .3 0
+mover mesh/stand_a.msh 29.5 -13.4 .12 -80 0 0 8.0000 .3 0
+mover mesh/stand_b.msh 22.6 -18.45 .12 95 0 0 8.0000 .3 0
+mover mesh/stand_a.msh 14.1 -15.75 .12 -60 0 0 8.0000 .3 0
+mover mesh/stand_a.msh 28.6 -19.0 .12 85 0 0 8.0000 .3 0
+mover mesh/stand_b.msh 8.9 6.0 .12 -95 0 0 8.0000 .3 0
+mover mesh/stand_b.msh 20.3 -15.6 .12 -120 0 0 8.0000 .3 0
+mover mesh/stand_a.msh 22.3 4.7 .12 -80 0 0 8.0000 .3 0

@@ -1,0 +1,11 @@
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+*.npz binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+src/gpu/spv.h linguist-generated=true
+src/spectra.h linguist-generated=true
+src/gpu/vulkan/** linguist-vendored=true
+*.slang linguist-language=HLSL
