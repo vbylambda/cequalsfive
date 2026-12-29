@@ -10,6 +10,7 @@ import subprocess, sys, os, glob, time
 
 H = os.path.dirname(os.path.abspath(__file__))
 os.chdir(H)
+os.makedirs('out', exist_ok=True)
 sys.path.insert(0, 'models')
 import post
 
@@ -34,10 +35,10 @@ if GR:
     MP4 = MP4.replace('.mp4', '_gravity.mp4')
 CL = os.environ.get('CLIPDIR', CL)  # test runs: another folder
 GRAV = ['pitch=58', 'fov=112', 'g=9.81', 'top=36', 'gtol2=.003', 'gpuarc=262144']
-EVG = (
-    -0.5
-)  # street clocks run at .372 of the eye's here, so the gravity clip starts at 21.5 s, when two walkers are about to pass; with gravity the street stands overhead, so the same camera looks up; the still and the clip share this view and exposure
-EV = 1.2  # one exposure and one tone curve for the main still, the normal-c still and the clip; the gravity pair are exposed for themselves
+# With gravity the street stands overhead, so the same camera looks up. Street clocks run at .372 of the eye's,
+# so the gravity clip starts at 21.5 s, when two walkers are about to pass.
+EVG = -0.5  # exposure of the gravity still and clip
+EV = 1.2  # one exposure and one tone curve for the main still, the normal-c still and the clip
 R = 4  # clip: frames borrowed from each side
 arg = lambda i, d: type(d)(sys.argv[i]) if len(sys.argv) > i else d
 

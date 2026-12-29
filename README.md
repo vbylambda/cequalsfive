@@ -17,7 +17,7 @@ Nothing is painted on. Every effect comes from tracing light through space and t
 ## What you are seeing
 
 - **Rainbow colours:** the Doppler effect shifts infrared from approaching objects into view. Gases in the air remove bands of it from sunlight, which adds to the stripes.
-- **Black figures:** these are moving away. The light you would see from them started out as ultraviolet, and sunlight holds little of that.
+- **Dark figures:** these are moving away. From cyclists and cars, all the light you could see started out as ultraviolet below 0.3 µm, and hardly any of that reaches the street, so they look black. Walkers are slower: their light started out between about 0.30 and 0.52 µm, partly ordinary visible light, so they look dark brown.
 - **Clocks that disagree:** you see a clock at distance $`d`$ as it was $`d/c`$ ago. The far tower lags the near clock by many seconds.
 - **Misplaced cars and people:** you see each one where it was when the light left it, so the two pictures above differ even though they show the same instant.
 - **Odd shapes and shadows:** bodies are contracted by $`1/\gamma`$ and look rotated, and shadows trail behind their owners.
@@ -32,7 +32,7 @@ Nothing is painted on. Every effect comes from tracing light through space and t
 
 ## Run it
 
-You need Python 3.12 or newer and about 4 GB of free disk space. The Windows build targets processors with AVX-512; for others, change `/arch:AVX512` to `/arch:AVX2` in `build.bat`. A graphics chip with Vulkan ray queries makes rendering faster but is optional.
+You need Python 3.12 or newer and about 3 GB of free disk space. The Windows build targets processors with AVX-512; for others, change `/arch:AVX512` to `/arch:AVX2` in `build.bat`. A graphics chip with Vulkan ray queries makes rendering faster but is optional.
 
 **Linux**
 
@@ -44,7 +44,7 @@ bash src/build.sh                       # needs g++ with C++17
 python setup.py                         # builds the street, cars and people into mesh/
 ```
 
-**Windows** (needs the [Visual Studio 2022 Build Tools](https://visualstudio.microsoft.com/downloads/) with the C++ workload)
+**Windows** (needs [Visual Studio or its Build Tools](https://visualstudio.microsoft.com/downloads/) with the C++ workload)
 
 ```bat
 py -m venv .venv
@@ -65,12 +65,12 @@ mkdir -p out
 python models/post.py 1.2 out/test.pfm out/test.png
 ```
 
-Add `c=299792458` for ordinary light.
+Add `c=299792458` for ordinary light. `./render help` lists every option, as does [docs/OPTIONS.md](docs/OPTIONS.md).
 
 **The full set**
 
 ```bash
-python render_all.py stills           # 2560x1440
+python render_all.py stills           # 2560x1440: c = 5 m/s, normal c, c = 5 m/s with gravity
 python render_all.py clip 1080p       # 360 frames, resumes if interrupted
 python render_all.py encode 1080p     # needs ffmpeg on the PATH
 ```
@@ -94,7 +94,7 @@ python test/clearance.py              # lists the closest gaps between moving bo
 | `models/` | Python that builds the scene, the material tables, denoising across frames and the display transform |
 | `test/` | Physics and scene checks |
 | `scripts/` | Dependency download |
-| `docs/` | Physics, code guide and media |
+| `docs/` | Physics, options, code guide and media |
 | `render_all.py` | Stills, clip and video encoding |
 | `bench.py` | Times the graphics chip against the processor |
 

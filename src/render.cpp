@@ -1079,12 +1079,26 @@ static void wpfm(string f, int w, int h, const vector<float> &b) {
   }
 } // a file under its final name is always complete
 #include "gpu/gpu.h"
+#include "options.h"
 int main(int ac, char **av) {
   map<string, string> a;
   for (int i = 1; i < ac; i++) {
     string s = av[i];
     size_t e = s.find('=');
     a[s.substr(0, e)] = e == string::npos ? "1" : s.substr(e + 1);
+  }
+  if (ac < 2 || a.count("help") || a.count("--help") || a.count("-h")) {
+    printOptions();
+    return ac < 2;
+  }
+  for (auto &o : a)
+    if (!isOption(o.first.c_str())) {
+      fprintf(stderr, "unknown option %s, see: render help\n", o.first.c_str());
+      return 1;
+    }
+  if (!a.count("scene") && !a.count("dnfile")) {
+    fprintf(stderr, "no scene given, for example: scene=scene_main.txt\n");
+    return 1;
   }
   auto g = [&](string k, D d) { return a.count(k) ? atof(a[k].c_str()) : d; };
   if (a.count("dnfile")) {
@@ -1189,6 +1203,10 @@ int main(int ac, char **av) {
               (int)g("gpuwave", 0), g("gpuwhole", 0), (uint32_t)g("gpuarc", 65536));
   if (a.count("probe") && useGpu) {
     ifstream in(a["probe"]);
+    if (!in) {
+      fprintf(stderr, "no probe file %s\n", a["probe"].c_str());
+      return 1;
+    }
     D t, dx, dy, dz;
     vector<float> q;
     while (in >> t >> dx >> dy >> dz) {
@@ -1210,6 +1228,10 @@ int main(int ac, char **av) {
   }
   if (a.count("probe")) {
     ifstream in(a["probe"]);
+    if (!in) {
+      fprintf(stderr, "no probe file %s\n", a["probe"].c_str());
+      return 1;
+    }
     D t, dx, dy, dz;
     while (in >> t >> dx >> dy >> dz) {
       Hit h;
@@ -1246,6 +1268,16 @@ int main(int ac, char **av) {
   int f0 = g("f0", 0), nf = g("nf", 1);
   bool dn = g("denoise", 1);
   string out = a.count("out") ? a["out"] : "out";
+  { // find out now, not after hours of rendering, if the folder is missing
+    string t = out + ".test";
+    FILE *p = fopen(t.c_str(), "wb");
+    if (!p) {
+      fprintf(stderr, "cannot write to %s, does the folder exist?\n", out.c_str());
+      return 1;
+    }
+    fclose(p);
+    remove(t.c_str());
+  }
   View view;
   if (!fish) {
     view.on = true;

@@ -108,6 +108,10 @@ Mesh *statMesh = nullptr;
 D speedScale = 1;
 static void loadScene(string f) {
   ifstream in(f);
+  if (!in) {
+    fprintf(stderr, "no scene file %s\n", f.c_str());
+    exit(1);
+  }
   string line;
   map<string, int> mi;
   Mesh *S0 = new Mesh;

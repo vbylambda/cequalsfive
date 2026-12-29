@@ -18,7 +18,12 @@ def run(*a):
     return r.stdout
 
 
+failed = []
+
+
 def rep(n, err, tol):
+    if not err < tol:
+        failed.append(n)
     print(f"{'PASS' if err<tol else 'FAIL'}  {n:66s} err {err:.2e} (tol {tol:g})")
 
 
@@ -486,3 +491,5 @@ for cz, gt, lab in ((1.6, 0.003, 'from the eye'), (0.05, 0.012, 'from the road, 
     print('      rays', n, 'hits', hits, 'wrong', bad)
     rep(f'gravity, box at .9c {lab}: rays wrongly hitting or missing it', bad / n, 0.002)
     rep(f'gravity, box at .9c {lab}: place of the hit [m]', e, 0.01)
+if failed:
+    sys.exit(f'{len(failed)} checks failed')

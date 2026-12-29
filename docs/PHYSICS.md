@@ -33,7 +33,9 @@ Gravity is optional (`g=9.81`) and is treated as a uniform field: the street is 
 \frac{c^2}{g} \approx 2.5\ \mathrm{m}
 ```
 
-below the eye. Light from the street curves so strongly that a level camera sees only paving, and the street appears overhead. Clocks on the ground run at about 0.37 of the eye's rate. The main pictures leave gravity out so that the street can be seen, not because it would be negligible.
+below the eye. Light from the street curves so strongly that a level camera sees only paving, and the street appears overhead. Clocks on the ground run at about 0.37 of the eye's rate. Two effects are missing when gravity is on: light scattered inside skin, and sunlight thrown back onto the street by windows. Indoor lamps are still included but look noisier.
+
+The main pictures leave gravity out so that the street can be seen, not because it would be negligible.
 
 ## Assumptions
 

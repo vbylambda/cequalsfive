@@ -33,7 +33,7 @@ Reflectance outside 0.38-0.70 um = A + M r + C chroma (1-r), where r is the colo
 | fabric | ultraviolet, 2.5-8 um, passed-on light of curtains | estimated | also applies to leather and wool; no wool data found |
 | hair | 0.7-2.5 um | computed, crude | Kubelka-Munk with melanin's nm^-3.33 law anchored to the colour; keratin and water band depths estimated |
 | hair | rest | estimated | |
-| mineral (brick, stone, concrete, plaster, also wood) | 0.2-7 um | estimated | no tabulated brick, stone or concrete data could be read here (USGS and ECOSTRESS sites blocked by the network; the Zenodo copy was rate-limited or came back as binary) |
+| mineral (brick, stone, concrete, plaster, also wood) | 0.2-7 um | estimated | not based on tabulated brick, stone or concrete data. The USGS and ECOSTRESS spectral libraries would be the natural replacement |
 | mineral | 7.2-16 um | shape computed from measured n,k; level digitised | 60% illite (Querry 1987), 40% silica (Popova 1972); scaled to mean 0.065, red brick emissivity 0.93 (optris table) |
 | asphalt | positions and trends | digitised | Herold & Roberts 2005 (https://cielobuio.org/dmdocuments/Spectral%20characteristics%20of%20asphalt%20herold_roberts_appoptics05.pdf): steady rise with wavelength, dips at 1.72 and 2.31 um; levels and depths estimated. Thermal: emissivity 0.967 (optris) |
 | paint | ultraviolet edge | digitised | TiO2 absorbs strongly below 0.40 um (LBNL pigment notes, https://coolcolors.lbl.gov/LBNL-Pigment-Database/assets/LBNL-commentary/white.pdf). The renderer keeps the visible colour down to 0.38 um |

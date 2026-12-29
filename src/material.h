@@ -73,6 +73,10 @@ static int loadImg(string f) {
 }
 static void loadMats(string f) {
   ifstream in(f);
+  if (!in) {
+    fprintf(stderr, "no material file %s\n", f.c_str());
+    exit(1);
+  }
   string line;
   while (getline(in, line)) {
     if (line.empty() || line[0] == '#')

@@ -13,30 +13,34 @@
 #include <dlfcn.h>
 #endif
 namespace gpu {
-#define VKF(X)                                                                                               \
-  X(vkDestroyInstance)                                                                                       \
-  X(vkEnumeratePhysicalDevices) X(vkGetPhysicalDeviceProperties2) X(vkGetPhysicalDeviceFeatures2)            \
-      X(vkGetPhysicalDeviceMemoryProperties) X(vkGetPhysicalDeviceQueueFamilyProperties)                     \
-          X(vkEnumerateDeviceExtensionProperties) X(vkCreateDevice) X(vkGetDeviceQueue) X(vkCreateBuffer)    \
-              X(vkDestroyBuffer) X(vkGetBufferMemoryRequirements) X(vkAllocateMemory) X(vkFreeMemory) X(     \
-                  vkBindBufferMemory) X(vkMapMemory) X(vkGetBufferDeviceAddress) X(vkCreateCommandPool)      \
-                  X(vkAllocateCommandBuffers) X(vkBeginCommandBuffer) X(vkEndCommandBuffer) X(vkQueueSubmit) \
-                      X(vkQueueWaitIdle) X(vkDeviceWaitIdle) X(vkCreateFence) X(vkWaitForFences)             \
-                          X(vkResetFences) X(vkCmdCopyBuffer) X(vkCmdFillBuffer) X(vkCmdPipelineBarrier)     \
-                              X(vkCmdBindPipeline) X(vkCmdPushConstants) X(vkCmdDispatch)                    \
-                                  X(vkCmdDispatchIndirect) X(vkCreateShaderModule) X(vkCreatePipelineLayout) \
-                                      X(vkCreateComputePipelines) X(vkCreatePipelineCache) X(                \
-                                          vkGetPipelineCacheData) X(vkGetAccelerationStructureBuildSizesKHR) \
-                                          X(vkCreateAccelerationStructureKHR)                                \
-                                              X(vkCmdBuildAccelerationStructuresKHR)                         \
-                                                  X(vkGetAccelerationStructureDeviceAddressKHR)              \
-                                                      X(vkCmdWriteAccelerationStructuresPropertiesKHR)       \
-                                                          X(vkCmdCopyAccelerationStructureKHR)               \
-                                                              X(vkDestroyAccelerationStructureKHR)           \
-                                                                  X(vkCreateQueryPool)                       \
-                                                                      X(vkCmdResetQueryPool)                 \
-                                                                          X(vkCmdWriteTimestamp)             \
-                                                                              X(vkGetQueryPoolResults)
+// clang-format off
+#define VKF(X) \
+  X(vkDestroyInstance) X(vkEnumeratePhysicalDevices) \
+  X(vkGetPhysicalDeviceProperties2) X(vkGetPhysicalDeviceFeatures2) \
+  X(vkGetPhysicalDeviceMemoryProperties) X(vkGetPhysicalDeviceQueueFamilyProperties) \
+  X(vkEnumerateDeviceExtensionProperties) X(vkCreateDevice) \
+  X(vkGetDeviceQueue) X(vkCreateBuffer) \
+  X(vkDestroyBuffer) X(vkGetBufferMemoryRequirements) \
+  X(vkAllocateMemory) X(vkFreeMemory) \
+  X(vkBindBufferMemory) X(vkMapMemory) \
+  X(vkGetBufferDeviceAddress) X(vkCreateCommandPool) \
+  X(vkAllocateCommandBuffers) X(vkBeginCommandBuffer) \
+  X(vkEndCommandBuffer) X(vkQueueSubmit) \
+  X(vkQueueWaitIdle) X(vkDeviceWaitIdle) \
+  X(vkCreateFence) X(vkWaitForFences) \
+  X(vkResetFences) X(vkCmdCopyBuffer) \
+  X(vkCmdFillBuffer) X(vkCmdPipelineBarrier) \
+  X(vkCmdBindPipeline) X(vkCmdPushConstants) \
+  X(vkCmdDispatch) X(vkCmdDispatchIndirect) \
+  X(vkCreateShaderModule) X(vkCreatePipelineLayout) \
+  X(vkCreateComputePipelines) X(vkCreatePipelineCache) \
+  X(vkGetPipelineCacheData) X(vkGetAccelerationStructureBuildSizesKHR) \
+  X(vkCreateAccelerationStructureKHR) X(vkCmdBuildAccelerationStructuresKHR) \
+  X(vkGetAccelerationStructureDeviceAddressKHR) X(vkCmdWriteAccelerationStructuresPropertiesKHR) \
+  X(vkCmdCopyAccelerationStructureKHR) X(vkDestroyAccelerationStructureKHR) \
+  X(vkCreateQueryPool) X(vkCmdResetQueryPool) \
+  X(vkCmdWriteTimestamp) X(vkGetQueryPoolResults)
+// clang-format on
 #define X(f) static PFN_##f f;
 VKF(X)
 #undef X

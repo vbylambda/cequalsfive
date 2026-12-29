@@ -1,5 +1,6 @@
 # Modelling guide
-- Python + numpy only (no scipy or skimage). Use `meshlib.py` (read it). Metres, z up.
+- Python and numpy only (no scipy or skimage). Use `meshlib.py` (read it). Metres, z up.
+- File format of `.msh`, all little-endian: the bytes `MSH1`; four int32 (poses T, vertices V, faces F, material names M); M names of 64 bytes, padded with zeros; float32 positions (T,V,3), normals (T,V,3) and uv (V,2); int32 faces (F,3) and, for each face, the number of its material name.
 - Movers: +x forward, +y left, z=0 is the ground, origin at body centre. `Mesh.save(fn)`; vertices may be (T,N,3) for a looping animation (first frame == last frame).
 - Materials: one text file per modeller, `materials_<who>.txt`, lines: `name type r g b class key=val ...` (rgb = LINEAR albedo).
   types diffuse|coat|metal|glass|emit. classes (reflectance outside the visible) mineral fabric skin plant paint metal chrome dark asphalt hair.
