@@ -7,7 +7,7 @@ sys.path.insert(0, ROOT + '/models')
 from meshlib import *
 
 T = ROOT.replace(chr(92), '/') + '/test/'
-R = ROOT + ('/out/render.exe' if os.name == 'nt' else '/render')
+R = os.environ.get('RENDER') or ROOT + ('/out/render.exe' if os.name == 'nt' else '/render')
 c = 5.0
 rng = np.random.default_rng(1)
 
@@ -491,5 +491,94 @@ for cz, gt, lab in ((1.6, 0.003, 'from the eye'), (0.05, 0.012, 'from the road, 
     print('      rays', n, 'hits', hits, 'wrong', bad)
     rep(f'gravity, box at .9c {lab}: rays wrongly hitting or missing it', bad / n, 0.002)
     rep(f'gravity, box at .9c {lab}: place of the hit [m]', e, 0.01)
+# 7c. gravity: a body that swings to and fro at up to .88c in its own coordinates, as a quick limb does, against the same light path in 3000 steps. A tracer that holds one pose per step lets such a limb slip through between two steps.
+m = Mesh()
+A = Mesh()
+L, H = np.array([-0.12, -0.3, 0.5]), np.array([0.12, 0.3, 1.5])
+box(A, L, H, 'grey')
+ks = np.linspace(0, 1, 25)
+off = 0.35 * np.sin(2 * np.pi * ks)
+for P_, F_, N_ in zip(A.V, A.F, A.N):
+    vv = P_[None] + np.stack([off, 0 * ks, 0 * ks], 1)[:, None]
+    m.add(vv, F_ - F_.min(), 'grey', n=np.broadcast_to(N_, vv.shape))
+m.save(T + 'gl.msh')
+open(T + 's.txt', 'w').write("materials materials.txt\nmover gl.msh 2.5 -1 0 180 1.4 0.2 .5 .3 0\n")
+b0 = 1.4 / c
+gm = 1 / np.sqrt(1 - b0 * b0)
+for cz, gt, lab in ((1.6, 0.003, 'from the eye'), (0.05, 0.012, 'from the road, as for shadows')):
+    zf = lambda z: (z - cz + Z0) / Z0
+    d = rng.normal(size=(4000, 3)) * [0.35, 0.35, 0.35] + ([0.75, -0.3, 0.55] if cz > 1 else [0.5, -0.2, 0.8])
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    t0 = rng.uniform(0.2, 2.2, 4000)
+    np.savetxt(T + 'p.txt', np.c_[t0, d], fmt='%.12f')
+    miss = extra = n = hits = 0
+    e = []
+    for q, tq, l in zip(
+        d,
+        t0,
+        run('scene=s.txt', f'probe={T}p.txt', 'g=9.81', 'top=40', f'cz={cz}', f'gtol={gt}').splitlines(),
+    ):
+        ch = np.hypot(q[0], q[1])
+        rr = Z0 / ch
+        p0 = np.arctan2(ch, q[2])
+        p1 = np.pi - np.arcsin(0.02 / rr)
+        u = np.linspace(0, 1, 3001)
+        ps = p0 + (p1 - p0) * u
+        Z = rr * np.sin(ps)
+        ho = rr * (np.cos(p0) - np.cos(ps))
+        w = tq * c - Z0 * (np.log(np.tan(ps / 2)) - np.log(np.tan(p0 / 2)))
+        x = np.c_[ho * q[0] / ch, ho * q[1] / ch, Z + cz - Z0]
+        v = b0 * zf(0)
+        k = np.sqrt(1 - np.minimum(0.999, v / zf(x[:, 2])) ** 2)
+        tau = 0.2 + w * zf(0) / gm / c
+        o = np.c_[-(x[:, 0] - 2.5 + v * w) / k - np.interp(tau / 0.5 % 1, ks, off), -(x[:, 1] + 1), x[:, 2]]
+        o = o[x[:, 2] < 30]
+        out = np.maximum(L - o, o - H).max(1)
+        near = out.min()
+        h = l.split()
+        if abs(near) < 0.02 or near > 0.3:
+            continue  # passes within 2 cm of an edge, or far off
+        n += 1
+        hit = h[0] != 'miss'
+        if near < 0 and not hit:
+            miss += 1
+            continue
+        if near > 0 and hit:
+            extra += 1
+            continue
+        if not hit:
+            continue
+        i = np.argmax(out < 0)
+        s_ = out[i - 1] / (out[i - 1] - out[i]) if i else 0
+        g = o[i - 1] + (o[i] - o[i - 1]) * s_
+        P = np.array(list(map(float, h[8:11])))
+        P[0] -= np.interp(float(h[6]) / 0.5 % 1, ks, off)
+        hits += 1
+        e.append(np.linalg.norm(P - g))
+    print(
+        '      rays',
+        n,
+        'hits',
+        hits,
+        'missed',
+        miss,
+        'hit wrongly',
+        extra,
+        'place percentiles 50/90/95/99/100:',
+        np.percentile(e, [50, 90, 95, 99, 100]).round(4),
+    )
+    # the CPU version searches in short steps and can take the wrong side of a face that is nearly edge-on;
+    # the GPU version solves for the moving triangle itself
+    cpu = 'gpu=1' not in sys.argv
+    rep(
+        f'gravity, quick limb {lab}: rays wrongly hitting or missing it',
+        (miss + extra) / n,
+        0.01 if cpu else 0.002,
+    )
+    rep(
+        f'gravity, quick limb {lab}: place of the hit, {75 if cpu else 99}th pct [m]',
+        np.percentile(e, 75 if cpu else 99),
+        0.01,
+    )
 if failed:
     sys.exit(f'{len(failed)} checks failed')

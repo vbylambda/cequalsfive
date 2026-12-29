@@ -684,7 +684,7 @@ static V onBody(const Hit &h) {
 // straight even where it is nearly straight in the street's: the body is shortened by its local speed, which
 // is .9c at the pavement and .35c two metres up. So the piece near the body is cut again, into steps that
 // stray less than MTOL from the true path in the body's coordinates, all beginning and ending exactly on it.
-template <class F> static bool hitBody(const Mover &m, F at, float &best, Hit &h) {
+template <class F> static bool hitBody(const Mover &m, F at, float &best, Hit &h, bool begins) {
   Mesh &M = *meshes[m.mesh];
   const D bc = m.beta * zf(0),
           rate = zf(0) / m.gam / C; // bc: coordinate velocity chosen so pavement-level local speed is m.v
@@ -739,7 +739,7 @@ template <class F> static bool hitBody(const Mover &m, F at, float &best, Hit &h
   k.x /= gm;
   int n = (int)ceil(clampd(sqrt(1.3 * len(k - (a + b) * .5) / MTOL), 1, 64));
   if (M.nT > 1)
-    n = max(n, min(64, (int)ceil((wa - wb) * rate / .02)));
+    n = max(n, min(400, (int)ceil((wa - wb) * rate * m.slow / .003)));
   for (int i = 0; i < n; i++, a = b, wa = wb) {
     b = rest(lo + (hi - lo) * (i + 1) / n, wb, gb);
     b.x /= gb;
@@ -750,9 +750,71 @@ template <class F> static bool hitBody(const Mover &m, F at, float &best, Hit &h
     float t1 = 1;
     int pr;
     float u, v;
-    if (!isect(M, a, dd, 0, t1, M.nT > 1 ? frac1(ta / m.period) : 0, pr, u, v, &m, ta, ts))
-      continue;
-    D t = lo + (hi - lo) * (i + t1) / n;
+    if (M.nT < 2) {
+      if (!isect(M, a, dd, 0, t1, 0, pr, u, v, &m, ta, ts))
+        continue;
+    } else { // The body moves its limbs while light covers this step. With one pose held for the step, a limb
+             // could slip through between two steps: beyond the end of one, already behind the start of the
+             // next.
+      // So the step reaches back by as far as a limb can move meanwhile, and every hit is looked up again in
+      // the pose of its own moment until the two agree; a hit that is not confirmed is passed over.
+      const D ld = len(dd), x = (m.slow * C * fabs(ts) * 1.05 + 5e-4) / max(ld, 1e-9),
+              back = begins && i == 0 && lo <= 0 ? 0 : x;
+      const float ph0 = frac1(ta / m.period);
+      bool ok = false;
+      D from = -back;
+      for (int g = 0; g < 6 && !ok && from < 1; g++) {
+        float f1 = float(1 - from);
+        if (!isect(M, a + dd * from, dd, 0, f1, ph0, pr, u, v, &m, ta + ts * from, ts))
+          break;
+        D s = from + f1, first = s;
+        const int fp = pr;
+        const float fu = u, fv = v;
+        bool lost = false;
+        D prev = 0;
+        for (int k = 0; k < 16; k++) {
+          D o = max(-back, s - x);
+          float q = float(s + x - o);
+          int p2;
+          float u2, v2;
+          if (!isect(M, a + dd * o, dd, 0, q, frac1((ta + ts * s) / m.period), p2, u2, v2, &m, ta + ts * o,
+                     ts)) {
+            ok = false;
+            break;
+          }
+          D n2 = o + q, st = n2 - s;
+          if (k && fabs(st) > fabs(prev)) {
+            lost = true;
+            break;
+          }
+          prev = st;
+          s = n2;
+          pr = p2;
+          u = u2;
+          v = v2;
+          ok = true;
+          if (fabs(st) * ld < 5e-5)
+            break;
+        }
+        if ((lost || !ok) && (first < 0 || lost)) {
+          s = first;
+          pr = fp;
+          u = fu;
+          v = fv;
+          ok = true;
+        } // seen at a grazing angle the place runs along the path faster than light: the steps are short
+          // enough to keep the first answer
+        if (ok && (s > 1 + 1e-6 || lo + (hi - lo) * (i + s) / n < 0 && begins))
+          ok = false; // belongs to the next step, or lies before the path begins
+        if (ok)
+          t1 = float(s);
+        else
+          from = first + 1e-4 / max(ld, 1e-9);
+      }
+      if (!ok)
+        continue;
+    }
+    D t = max(0., lo + (hi - lo) * (i + t1) / n);
     if (t >= best)
       return false;
     best = t;
@@ -858,7 +920,7 @@ static bool traceGrav(Ev e, V d, Hit &h, V &dend, bool fine) {
     }
     float bt = best;
     for (size_t i = 0; i < movers.size(); i++)
-      if (hitBody(movers[i], at, bt, h))
+      if (hitBody(movers[i], at, bt, h, it == 0))
         hm = i;
     best = bt;
     if (hm != -2) {

@@ -952,6 +952,40 @@ bool hitPose<let SH : bool>(GMesh *M, float3 o, float3 d, float ta, float tb, fl
   }
   return ok;
 }
+// Animated body: the triangles are met where they are when the light passes them (as in hitAnim), so no limb
+// slips through between two steps. tauA: the body's clock at t=0, gSlope: its rate along the ray (negative)
+bool hitMoving<let SH : bool>(GMesh *M, float3 o, float3 d, float a, float b, inout float t1, out int prim,
+                              out float2 uv, float tauA, float per, float om, inout Shade sh) {
+  prim = -1;
+  uv = 0;
+  if (!(b > a))
+    return false;
+  if (M.whole != 0 || gSlope >= 0)
+    return hitPose<SH>(M, o, d, a, b, tauA / per, t1, prim, uv, tauA, om, sh);
+  float3 ik = 1 / (d + 1e-9f);
+  int K = M.nT - 1;
+  float pk = per / K, kf = -gSlope / pk, p0 = tauA / pk;
+  int sg = int(ceil(p0 - a * kf)) - 1;
+  float ta = a;
+  [loop] for (int it = 0; it < 200 && ta < b; it++, sg--) {
+    float tb = min(b, (p0 - sg) / kf);
+    if (it == 199)
+      tb = b;
+    if (tb <= ta)
+      continue;
+    int s = sg % K;
+    if (s < 0)
+      s += K;
+    float3 a0 = (ld3(M.segBox, s * 2) - o) * ik, a1 = (ld3(M.segBox, s * 2 + 1) - o) * ik, lo = min(a0, a1),
+           hi = max(a0, a1);
+    float t0 = max(max(lo.x, lo.y), max(lo.z, ta)), te = min(min(hi.x, hi.y), min(hi.z, tb));
+    if (t0 <= te &&
+        hitSeg<SH>(M, s, o, d, t0, te, saturate(p0 - t0 * kf - sg), kf, t1, prim, uv, tauA, om, sh))
+      return true;
+    ta = tb;
+  }
+  return false;
+}
 // The part ta..tb of a path against one body. RIGID: not animated
 bool hitBody<let SH : bool, let RIGID : bool>(GMover *m, Arc r, float ta, float tb, out float t, out int prim,
                                               out float2 uv, S lamK, inout Shade sh) {
@@ -963,7 +997,7 @@ bool hitBody<let SH : bool, let RIGID : bool>(GMover *m, Arc r, float ta, float 
   uv = 0;
   float3 a = restAt(m, r, ta, wa), b = restAt(m, r, tb, wb), k = restAt(m, r, .5f * (ta + tb), wm);
   int n = int(ceil(clamp(sqrt(1.3f * length(k - (a + b) * .5f) / G.mTol), 1.f, 64.f)));
-  if (!RIGID)
+  if (!RIGID && M.whole != 0)
     n = max(n, min(64, int(ceil((wa - wb) * rate / .02f))));
   if (SH) {
     float x, z = r.a.z + r.dd.z * .5f * (ta + tb), v = m.beta / zf(z);
@@ -982,7 +1016,7 @@ bool hitBody<let SH : bool, let RIGID : bool>(GMover *m, Arc r, float ta, float 
       if (RIGID)
         ok = hitRigid<SH>(M, a, d, 0, t1, prim, uv, tauA, m.om, sh);
       else
-        ok = hitPose<SH>(M, a, d, t0, te, tauA / m.period, t1, prim, uv, tauA, m.om, sh);
+        ok = hitMoving<SH>(M, a, d, t0, te, t1, prim, uv, tauA, m.period, m.om, sh);
       if (ok) {
         t = ta + (tb - ta) * (i + t1) / n;
         return true;
