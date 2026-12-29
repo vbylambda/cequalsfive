@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A street at 5 m/s light</title>
+<meta name="description" content="What an ordinary high street would look like if light travelled at 5 metres per second. Simulated stills and a 15 second clip, with an explanation of every effect.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A street where light travels at 5 m/s">
+<meta property="og:description" content="Simulated stills and a 15 second clip of an ordinary street, with an explanation of every effect.">
+<meta property="og:url" content="https://vbylambda.github.io/cequalsfive/">
+<meta property="og:image" content="https://vbylambda.github.io/cequalsfive/site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%235a1228'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fff'/%3E%3Cpath d='M16 9v7l5 3' stroke='%235a1228' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+
+<header class="band fascia">
+  <h1>A street where light travels at 5 m/s</h1>
+  <p>An ordinary high street, simulated as you would see it from the pavement if light moved at a running pace. The cars do 90% of the speed of light. Drag the handle to compare it with normal light at the same instant.</p>
+</header>
+
+<div class="compare" id="compare">
+  <img src="site/normal_c-2000.webp" srcset="site/normal_c-1000.webp 1000w, site/normal_c-2000.webp 2000w" sizes="(max-width:600px) 160vw, 100vw" width="2000" height="1125" alt="The street with normal light: people in everyday clothes on the pavement and a red car close by on the right.">
+  <img class="top" src="site/c5-2000.webp" srcset="site/c5-1000.webp 1000w, site/c5-2000.webp 2000w" sizes="(max-width:600px) 160vw, 100vw" width="2000" height="1125" alt="The same instant with light at 5 metres per second: people walking closer glow orange and pink, those walking away are dark, and a car shimmers violet and green.">
+  <span class="tag left">Light at 5 m/s</span><span class="tag right">Normal light</span>
+  <i class="handle" aria-hidden="true"></i>
+  <input id="split" type="range" min="0" max="100" step="0.5" value="57" aria-label="Share of the picture shown with light at 5 metres per second">
+</div>
+
+<main>
+<section class="band">
+  <h2>What you are looking at</h2>
+  <p class="lead">Buildings, trees and parked cars look normal because they are standing still. Everything strange in the picture belongs to something that moves.</p>
+  <div class="cards">
+    <figure><img src="site/car.webp" width="900" height="600" loading="lazy" alt="A white car shimmering violet and green.">
+      <figcaption><h3>This car has already passed you</h3><p>You see it about 7 m ahead because its light took 1.9 seconds to arrive. By now it is about 2 m behind you. The paint is white: the violet and green come from infrared sunlight, shifted into view.</p></figcaption></figure>
+    <figure><img src="site/walker.webp" width="900" height="600" loading="lazy" alt="A woman walking closer with one grey leg and one rainbow coloured leg.">
+      <figcaption><h3>One leg is grey, the other a rainbow</h3><p>The foot on the ground is standing still for a moment, so that leg keeps its everyday colour. The other is swinging towards you, faster than the rest of the body, so its colours shift the most.</p></figcaption></figure>
+    <figure><img src="site/cyclist.webp" width="900" height="600" loading="lazy" alt="A completely black cyclist riding away behind a brightly coloured walker.">
+      <figcaption><h3>The cyclist is not in shadow</h3><p>The cyclist is riding away in full sun. To look visible to you, the light would have had to leave them as ultraviolet, and almost none of that reaches a street. So you see a black shape.</p></figcaption></figure>
+    <figure><img src="site/clocks-c5.webp" width="900" height="600" loading="lazy" alt="Two clocks. The near one shows 35 seconds past the minute, the tower clock 16 seconds.">
+      <figcaption><h3>The two clocks agree</h3><p>Both are set to the same time, 10:08 and 37.5 seconds. You see the near one as it was 1.8 seconds ago, and the tower, 108 m away, as it was 21.6 seconds ago.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="band road">
+  <h2>15 seconds on the street</h2>
+  <p class="lead">Play the clip and watch the map below it. The map shows the street from above: where each car, cyclist and walker <em>looks</em> to be, and where it <em>really</em> is at that moment.</p>
+  <video id="clip" controls muted loop playsinline preload="metadata" poster="site/poster.webp" width="1920" height="1080" src="media/street_c5_15s.mp4"></video>
+  <div class="map">
+    <svg id="map" role="img" aria-label="Map of the street from above, showing seen and real positions"></svg>
+    <div class="mapfoot"><p class="key"><span><b class="k seen"></b>Where you see it, coming closer</span><span><b class="k gone"></b>Where you see it, going away</span><span><b class="k real"></b>Where it really is</span></p><output id="clock">7.5 s</output></div>
+  </div>
+  <p class="small">The map is worked out in your browser from the same positions and speeds as the clip. Markers are not drawn to length. The pale wedge is what the camera sees. Some fast cars show no “seen” marker because their light is still coming from beyond the edge of the map.</p>
+</section>
+
+<section class="band">
+  <h2>Why the colours change</h2>
+  <div class="two">
+    <div>
+      <p>When something comes towards you, its light waves arrive squeezed together, and when it leaves they arrive stretched. This is the Doppler effect. At normal light speed it is far too small to notice on a street. Here a car is moving at 90% of the speed of light.</p>
+      <p>Your eye still only picks up wavelengths from about 0.4 to 0.7 µm. What changes is which light ends up in that range. Try the speeds to see where the light you see started out, as measured by someone riding along.</p>
+      <p>Sunlight is shifted once more on its way in, because the object is also moving relative to the sunlight that falls on it. The renderer includes both steps. This tool shows only the second, from the object to you.</p>
+    </div>
+    <div class="tool">
+      <div class="presets" id="presets"></div>
+      <label for="speed">Speed <b id="speedtext"></b></label>
+      <input id="speed" type="range" min="-4.8" max="4.8" step="0.1" value="4.5">
+      <svg id="shift" role="img" aria-labelledby="shifttext"></svg>
+      <p id="shifttext" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="three">
+    <div><h3>Why coming closer looks bright and colourful</h3><p>Much of what you see started as infrared, which sunlight has plenty of. Paint, cloth and skin reflect it differently from visible light, so familiar colours vanish. Gases in the air also remove bands of infrared, which adds stripes. And light from an approaching object is concentrated towards you, so it looks much brighter.</p></div>
+    <div><h3>Why going away looks dark</h3><p>For cars and cyclists you would be seeing light that started below 0.3 µm, and hardly any of that reaches the ground. Walkers are slower. Their light started between about 0.30 and 0.52 µm, which is partly ordinary visible light, so they look dark brown instead of black.</p></div>
+    <div><h3>Why colours vary across one body</h3><p>What counts is how fast each part moves <em>towards you</em>. The nose of a passing car, its door and the top of a turning wheel all have different values, and so do a swinging arm and a planted foot.</p></div>
+  </div>
+</section>
+
+<section class="band shop">
+  <h2>Why things are not where they seem</h2>
+  <div class="two">
+    <div>
+      <p>You always see an object where it was when its light set off. At 5 m/s that is one second ago for every 5 metres of distance.</p>
+      <p>An approaching car nearly keeps up with its own light. Everything it did over many seconds reaches you in a rush, so it seems to come at you at 45 m/s, nine times the speed of light. Nothing really goes that fast: the car is doing 4.5 m/s all along. Once it has passed, it seems to crawl.</p>
+      <p>Moving things are also shorter along their direction of travel. A car at this speed is only 44% of its parked length. Light delay hides part of that by making it look turned, so you can see some of its back as it goes by.</p>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<section class="band" id="gravity">
+  <h2>What gravity would do</h2>
+  <div class="two">
+    <div>
+      <p>The pictures above leave gravity out, and that is a choice, not a detail too small to matter. With light this slow, ordinary gravity bends it so strongly that the street would be hard to recognise.</p>
+      <p><b>Looking straight ahead, you would see paving.</b> A level line of sight curves into the ground 2.4 m in front of you. To see a shopfront you would have to look steeply upwards, so the street appears overhead.</p>
+      <p><b>The street would run slow.</b> Time passes more slowly lower down. Seen from eye height, 1.6 m up, clocks on the ground run at 37% of normal speed. About 2.5 m below your eyes lies a horizon, and no light from beneath it can reach you.</p>
+      <p>The gravity still and clip are being finished and will be added here.</p>
+    </div>
+    <figure><svg id="bend" role="img" aria-label="Two lines of sight curved by gravity. The level one falls to the paving after 2.4 metres. One aimed 69 degrees upwards arcs over to a shopfront 12 metres away."></svg>
+    <figcaption class="small">Two lines of sight under normal gravity with light at 5 m/s, drawn to scale. Each is an exact arc of a circle centred on the horizon.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band pave">
+  <h2>Questions people ask</h2>
+  <div class="qa">
+    <div><h3>Can two cars approach each other at 90% of light speed each?</h3><p>Yes. Seen from the pavement, the gap between them closes at 1.8 times the speed of light, which is allowed because no single thing is moving that fast. Seen from either car, the other approaches at 99.4% of the speed of light, not 180%.</p></div>
+    <div><h3>Why not show a car going faster than light?</h3><p>It cannot be done consistently. The picture is made by working out how light meets each object in that object’s own frame of reference, and nothing faster than light has one.</p></div>
+    <div><h3>Would a real world with slow light look like this?</h3><p>No, because there would be no street. Atoms, chemistry and the Earth itself depend on the speed of light. This shows how light would travel through an ordinary street and leaves the matter alone.</p></div>
+    <div><h3>Is any of it painted on?</h3><p>No. The colours, distortions, delays and lagging shadows all come from following light through space and time. The two stills differ only in the speed of light.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>How far to trust it</h2>
+  <div class="three">
+    <div><h3>Checked</h3><p>The renderer is compared with answers worked out separately, in 18 comparisons. They cover light delay, contraction, colour shift, moving limbs, shadows, brightness and light bent by gravity.</p></div>
+    <div><h3>Estimated</h3><p>The kind of colour shift is well founded, but exact hues are not certain. How brick, paint, cloth and rubber reflect ultraviolet and infrared is partly estimated.</p></div>
+    <div><h3>Left out</h3><p>Changes to matter or to the human eye, sound, and the Earth’s rotation and curvature. Light is assumed to keep its everyday wavelengths, so still objects keep their usual colours.</p></div>
+  </div>
+  <p>One known flaw: in a few frames of the clip, the light that fast cars throw on the road ahead of them is blotchy. The light is real, but its uneven shape is noise.</p>
+  <p class="links"><a href="https://github.com/vbylambda/cequalsfive/blob/main/docs/PHYSICS.md">Read the full physics</a><a href="https://github.com/vbylambda/cequalsfive">Get the code and run it</a></p>
+</section>
+</main>
+
+<footer class="band fascia">
+  <p>Full size: <a href="media/still_c5.jpg">light at 5 m/s</a>, <a href="media/still_normal_c.jpg">normal light</a>, <a href="media/street_c5_15s.mp4">15 second clip</a> (10 MB).</p>
+  <p>Made by <a href="https://github.com/vbylambda">vbylambda</a>. The code is released under the <a href="https://github.com/vbylambda/cequalsfive/blob/main/LICENSE">GPL-3.0</a>.</p>
+</footer>
+<script src="site/site.js"></script>
+</body>
+</html>
